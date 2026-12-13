@@ -3,8 +3,9 @@
    Plantilla compartida, todo con scope body.page-proyecto.
    Orden: nombre del proyecto en la cabecera (en lugar del logo) →
    texto inicial en rosa → ficha (portada + comanda escrita en papel) →
-   La preparación / El resultado (una columna) → "La mesa servida"
-   (grid bento) → navegación. El visor ampliado lo crea proyecto.js.
+   La preparación / El resultado (una columna) → módulo según el tipo
+   (body[data-tipo]: web / branding / app / mixto; ver 5b) o "La mesa
+   servida" (grid bento) → navegación. El visor ampliado lo crea proyecto.js.
    ============================================================ */
 
 /* ── TOKENS (los mismos de servicios.css) ── */
@@ -296,7 +297,7 @@ body.page-proyecto .proyecto-comanda-tabla tfoot td:last-child {
 }
 
 /* ============================================================
-   4. LA PREPARACIÓN y EL RESULTADO: una columna a todo el ancho,
+   4. INGREDIENTES y LA PREPARACIÓN: una columna a todo el ancho,
       uno debajo del otro, sin numeración
    ============================================================ */
 body.page-proyecto .py-textos { margin-top: clamp(48px, 6vw, 80px); }
@@ -326,15 +327,12 @@ body.page-proyecto .py-cita {
   margin: 0;
   padding: 2px 0;                   /* sin la línea naranja: alineada con el resto del texto */
 }
-/* "El resultado": rótulo y cita en rosa */
-body.page-proyecto .py-bloque:has(.py-cita) .py-rotulo { color: var(--rosa); }
+/* "El resultado": mismo color, letra y tamaño que los demás párrafos */
 body.page-proyecto .py-cita p {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
-  line-height: 1.4;
-  color: var(--rosa);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.7;
 }
 /* la web del proyecto, bajo El resultado (si la hay): rosa, ≥ 18,66 px en negrita (contraste de texto grande) */
 body.page-proyecto .py-web {
@@ -356,6 +354,14 @@ body.page-proyecto .py-web a {
    En 2 columnas: grande 2×2 · media 2×1 · ancha 2×1 · alta 1×2 · normal 1×1
    ============================================================ */
 body.page-proyecto .py-mesa { margin-top: clamp(56px, 7vw, 88px); }
+/* la misma línea punteada del título de sección, cuando la sección no lleva título */
+body.page-proyecto .py-mesa-linea {
+  height: 0;
+  margin: 0 0 clamp(18px, 2.4vw, 26px);
+  border: 0;
+  border-bottom: 1.5px solid var(--azul);
+  border-image: repeating-linear-gradient(90deg, var(--azul) 0 6px, transparent 6px 10px) 0 0 1 0 / 0 0 1.5px 0;
+}
 body.page-proyecto .py-mesa-titulo {
   margin: 0 0 clamp(18px, 2.4vw, 26px);
   padding-bottom: 10px;
@@ -433,8 +439,451 @@ body.page-proyecto .py-galeria.py-anim .py-g.visible { opacity: 1; transform: no
 @media (hover: hover) and (pointer: fine) {
   body.page-proyecto .py-g-btn:hover img,
   body.page-proyecto .py-g-btn:focus-visible img { transform: scale(1.05); }
+  /* módulos: la pieza con foto se levanta un poco (solo con ratón) */
+  body.page-proyecto .py-modulo .py-pieza:has(.py-g-btn):hover { translate: 0 -4px; }
   body.page-proyecto .py-siguiente:hover .py-sig-flecha { transform: translateX(4px); }
   body.page-proyecto .py-volver:hover { color: var(--rosa); }
+}
+
+/* ============================================================
+   5b. MÓDULOS POR TIPO (sustituyen a "La mesa servida")
+   <body data-tipo="web | branding | app | mixto"> decide qué se ve:
+   cada <section class="py-modulo" data-modulo="..."> aparece solo si
+   corresponde al tipo (mixto = web + branding). Un módulo que no es del
+   tipo de la página queda oculto, nunca mal colocado.
+   · .py-pieza ....... cada pieza; salen escalonadas (proyecto.js)
+   · .py-g-btn ....... foto real: abre el visor ampliado
+   · .py-marcador .... hueco sin foto (con un comentario HTML de qué poner)
+   ============================================================ */
+body.page-proyecto .py-modulo { display: none; margin-top: clamp(56px, 7vw, 88px); }
+body.page-proyecto[data-tipo="web"] .py-modulo[data-modulo="web"],
+body.page-proyecto[data-tipo="branding"] .py-modulo[data-modulo="branding"],
+body.page-proyecto[data-tipo="app"] .py-modulo[data-modulo="app"],
+body.page-proyecto[data-tipo="mixto"] .py-modulo:is([data-modulo="web"], [data-modulo="branding"]) { display: block; }
+
+body.page-proyecto .py-pieza { min-width: 0; transition: translate 0.35s var(--ease); }
+/* salen a la mesa una tras otra (lo activa proyecto.js), igual que la galería */
+body.page-proyecto .py-modulo.py-anim .py-pieza {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s var(--ease), translate 0.35s var(--ease);
+}
+body.page-proyecto .py-modulo.py-anim .py-pieza.visible { opacity: 1; transform: none; }
+
+/* ── MARCADOR: hueco a la espera de su foto (rayado + rótulo) ──
+   Texto azul oscuro sobre crema claro: ≥ 6:1 */
+body.page-proyecto .py-marcador {
+  width: 100%;
+  height: 100%;
+  min-height: 72px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border: 1.5px dashed var(--linea);
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(135deg, var(--linea-suave) 0 1px, transparent 1px 12px),
+    var(--crema-claro);
+  text-align: center;
+}
+body.page-proyecto .py-marcador-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--azul-oscuro);
+}
+body.page-proyecto .py-marcador-txt small {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+/* ── MARCO DE NAVEGADOR (barra con tres puntos, sin URL) ── */
+body.page-proyecto .py-navegador {
+  border: 1px solid var(--linea-suave);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--sombra);
+}
+body.page-proyecto .py-navegador-barra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: clamp(24px, 2.8vw, 34px);
+  padding: 0 clamp(8px, 1.2vw, 14px);
+  background: var(--papel);
+  border-bottom: 1px solid var(--linea-suave);
+}
+body.page-proyecto .py-puntos { display: flex; gap: 6px; flex-shrink: 0; }
+body.page-proyecto .py-puntos i {
+  display: block;
+  width: clamp(6px, 0.8vw, 10px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--rosa);
+}
+body.page-proyecto .py-puntos i:nth-child(2) { background: var(--melocoton); }
+body.page-proyecto .py-puntos i:nth-child(3) { background: var(--azul); }
+/* la barra de direcciones, vacía (genérica) */
+body.page-proyecto .py-navegador-url {
+  flex: 0 1 46%;
+  height: 52%;
+  margin: 0 auto;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.75);
+}
+body.page-proyecto .py-pantalla {
+  position: relative;
+  aspect-ratio: 16 / 10;           /* captura 1280×800 */
+  background: var(--crema-claro);
+}
+body.page-proyecto .py-navegador--mini .py-navegador-barra { height: 20px; gap: 8px; padding: 0 8px; }
+body.page-proyecto .py-navegador--mini .py-puntos { gap: 4px; }
+body.page-proyecto .py-navegador--mini .py-puntos i { width: 6px; }
+
+/* ── MARCO DE MÓVIL ── */
+body.page-proyecto .py-movil {
+  padding: clamp(5px, 0.7vw, 8px);
+  border-radius: clamp(22px, 2.6vw, 32px);
+  background: #2E3850;
+  box-shadow: var(--sombra);
+}
+body.page-proyecto .py-movil-pantalla {
+  position: relative;
+  aspect-ratio: 9 / 19.5;          /* captura 390×844 */
+  border-radius: clamp(17px, 2vw, 25px);
+  overflow: hidden;
+  background: var(--crema-claro);
+}
+/* la isla de la cámara (decorativa) */
+body.page-proyecto .py-movil-pantalla::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 3.5%;
+  left: 50%;
+  width: 30%;
+  height: 3.4%;
+  border-radius: 99px;
+  background: #2E3850;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* las fotos dentro de un marco llenan la pantalla, sin radio propio */
+body.page-proyecto :is(.py-pantalla, .py-movil-pantalla) > .py-g-btn { border-radius: 0; }
+
+/* ── MÓDULO WEB ── */
+/* escena: navegador grande y el móvil apoyado en su esquina inferior derecha */
+body.page-proyecto .py-web-escena {
+  position: relative;
+  padding-right: 9%;
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+body.page-proyecto .py-web-escena > .py-movil {
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * clamp(24px, 4vw, 48px));
+  width: 21%;
+}
+/* recorrido: 2-3 pantallas en navegador pequeño, con su rótulo */
+body.page-proyecto .py-recorrido {
+  list-style: none;
+  margin: clamp(48px, 6vw, 72px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+/* recorrido con 4 pantallas: 2 × 2 hasta escritorio, 4 en fila desde 1024 px (sin una huérfana) */
+body.page-proyecto .py-recorrido:has(> li:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1024px) {
+  body.page-proyecto .py-recorrido:has(> li:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+body.page-proyecto .py-recorrido figure { margin: 0; }
+body.page-proyecto .py-recorrido figcaption,
+body.page-proyecto .py-dato-rotulo {
+  margin: 10px 0 0;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--azul);
+}
+/* dato de resultado (opcional): solo con una cifra real del cliente */
+body.page-proyecto .py-dato {
+  margin-top: clamp(24px, 3vw, 36px);
+  padding: clamp(16px, 2.4vw, 24px);
+  border-radius: var(--radio-galeria);
+  background: var(--papel);
+}
+body.page-proyecto .py-dato-rotulo { margin: 0 0 10px; }
+body.page-proyecto .py-dato .py-marcador { min-height: 88px; border-radius: 6px; }
+/* capturas reales a 16:9 (p. ej. 1888×1074): la pantalla toma su proporción y no recorta los lados */
+body.page-proyecto .py-pantalla--16-9 { aspect-ratio: 16 / 9; }
+/* captura móvil real sin barra de estado (p. ej. 738×1325): entera, sin recortar, y con una franja
+   arriba (del color de la cabecera de la captura: --barra) para que la isla del móvil no tape nada */
+body.page-proyecto .py-movil-pantalla--captura {
+  aspect-ratio: auto;
+  padding-top: 16%;
+  background: var(--barra, var(--crema-claro));
+}
+body.page-proyecto .py-movil-pantalla--captura .py-g-btn { height: auto; border-radius: 0; }
+body.page-proyecto .py-movil-pantalla--captura .py-g-btn img { height: auto; }
+/* PIE DE PÁGINA de la web (en el hueco del dato): tira apaisada, entera */
+body.page-proyecto .py-pie-caja {
+  aspect-ratio: var(--proporcion, 1885 / 225);   /* la de cada imagen: style="--proporcion: ANCHO / ALTO" */
+  border-radius: 6px;
+  overflow: hidden;
+}
+body.page-proyecto .py-pie-caja .py-g-btn { border-radius: 0; }
+body.page-proyecto .py-pie-caja .py-g-btn img { object-fit: contain; }
+/* cuando ya hay dato: cifra en rosa grande (≥ 24 px en negrita: contraste de texto grande) + texto */
+body.page-proyecto .py-dato-cifra {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  line-height: 1;
+  color: var(--rosa);
+}
+body.page-proyecto .py-dato-texto { margin: 6px 0 0; font-weight: 600; color: var(--azul-oscuro); }
+
+/* tablet y móvil: el móvil baja bajo el navegador, apoyado en su borde */
+@media (max-width: 767px) {
+  body.page-proyecto .py-web-escena { padding-right: 0; margin-bottom: 0; }
+  body.page-proyecto .py-web-escena > .py-movil {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(44%, 190px);
+    margin: -36px 6% 0 auto;
+  }
+}
+
+/* ── PIEZAS COMUNES A LOS MÓDULOS ── */
+body.page-proyecto .py-modulo figure { margin: 0; }
+body.page-proyecto .py-modulo figcaption {
+  margin: 10px 0 0;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--azul);
+}
+/* subtítulo dentro de un módulo (Aplicaciones, Antes y después, En la mesa…) */
+body.page-proyecto .py-modulo-rotulo {
+  margin: clamp(40px, 5vw, 56px) 0 clamp(12px, 1.6vw, 18px);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--azul);
+}
+/* caja de foto 4:3 (o marcador) con el radio de la galería */
+body.page-proyecto .py-caja {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radio-galeria);
+  overflow: hidden;
+  background: var(--papel);
+}
+/* EN LA MESA: las fotos de ambiente que no son pantallas ni aplicaciones */
+body.page-proyecto .py-en-mesa {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: clamp(12px, 1.6vw, 18px);
+}
+
+/* ── MÓDULO BRANDING ── */
+/* láminas de paleta y tipografía: dos columnas desde tablet */
+body.page-proyecto .py-sistema {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+}
+body.page-proyecto .py-lamina {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 2.4vw, 28px);
+  border-radius: var(--radio-galeria);
+  background: #fff;
+  box-shadow: var(--sombra);
+}
+body.page-proyecto .py-lamina-rotulo {
+  margin: 0 0 14px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--azul);
+}
+body.page-proyecto .py-lamina > .py-marcador { flex: 1; min-height: 160px; border-radius: 6px; }
+/* PALETA: cada muestra toma su color de --c; sin --c queda rayada (marcador).
+   El HEX va en una etiqueta blanca: contraste AA con cualquier color. */
+body.page-proyecto .py-muestras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));   /* 4 muestras caben en fila desde 360 px */
+  gap: 10px;
+}
+body.page-proyecto .py-muestra {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--linea-suave);
+  border-radius: 8px;
+  overflow: hidden;
+}
+body.page-proyecto .py-muestra-color {
+  display: block;
+  aspect-ratio: 1;
+  background: var(--c, repeating-linear-gradient(135deg, var(--linea-suave) 0 1px, var(--crema-claro) 1px 10px));
+}
+body.page-proyecto .py-muestra-hex {
+  padding: 7px 4px;
+  background: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.66rem, 2.9vw, 0.75rem);   /* "#B9A490" entra entero en 4 muestras a 360 px */
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--azul-oscuro);
+}
+/* 5 colores: siempre en una fila (sin uno huérfano abajo), etiqueta algo más compacta */
+body.page-proyecto .py-muestras:has(> .py-muestra:nth-child(5)) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+body.page-proyecto .py-muestras:has(> .py-muestra:nth-child(5)) .py-muestra-hex {
+  padding: 6px 1px;
+  font-size: 0.6rem;                 /* la lámina mide casi lo mismo en móvil y en tablet (2 columnas) */
+  letter-spacing: 0;
+}
+@media (min-width: 1100px) {
+  body.page-proyecto .py-muestras:has(> .py-muestra:nth-child(5)) .py-muestra-hex { font-size: 0.72rem; }
+}
+/* TIPOGRAFÍA ya servida: muestra grande + nombre + abecedario (la familia va en style) */
+body.page-proyecto .py-tipo-muestra { margin: 0; font-size: clamp(3.5rem, 8vw, 6rem); line-height: 1; color: var(--azul-oscuro); }
+body.page-proyecto .py-tipo-nombre { margin: 12px 0 0; font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--azul-oscuro); }
+body.page-proyecto .py-tipo-abc { margin: 6px 0 0; overflow-wrap: anywhere; color: var(--azul-oscuro); }
+/* APLICACIONES: 2 columnas en móvil, 3 desde tablet */
+body.page-proyecto .py-aplicaciones,
+body.page-proyecto .py-antes-despues {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 18px);
+}
+/* logo y versiones (PNG transparentes): enteros, con aire, sobre un color de la paleta (--fondo) */
+body.page-proyecto .py-caja--marca { background: var(--fondo, var(--papel)); }
+/* sin botón: logo, versiones y tipografía no abren el visor (solo las fotos de aplicación) */
+body.page-proyecto .py-caja--marca > img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 12% 14%; }
+/* pieza ancha (2 columnas): misma altura que las de al lado */
+body.page-proyecto .py-pieza--ancha { grid-column: span 2; }
+body.page-proyecto .py-pieza--ancha .py-caja { aspect-ratio: 8 / 3; }
+body.page-proyecto .py-pieza--ancha .py-caja--marca > img { padding: 7% 10%; }
+/* LOGO Y VERSIONES: fila propia de tarjetas pequeñas (logo ancho + dos versiones),
+   todas a la misma altura y sin ocupar todo el ancho: presentan la marca sin pesar */
+body.page-proyecto .py-versiones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: clamp(10px, 1.4vw, 14px);
+  max-width: 600px;
+}
+body.page-proyecto .py-versiones .py-caja {
+  aspect-ratio: auto;
+  height: clamp(96px, 13vw, 140px);
+  border-radius: 10px;
+}
+body.page-proyecto .py-versiones .py-caja--marca > img { padding: 20% 18%; }
+body.page-proyecto .py-versiones .py-version--logo .py-caja--marca > img { padding: 7% 6%; }
+/* dos logos (p. ej. antes / rediseño): dos tarjetas cuadradas del mismo tamaño que las versiones */
+body.page-proyecto .py-versiones--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 300px; }
+body.page-proyecto .py-versiones--dos .py-caja--marca { border: 1px solid var(--linea-suave); }
+body.page-proyecto .py-versiones--dos .py-caja--marca > img { padding: 12%; }
+/* logos antes de las pantallas de la web: aire hasta el navegador */
+body.page-proyecto .py-versiones + .py-web-escena { margin-top: clamp(36px, 4.5vw, 56px); }
+/* muestra de tipografía como imagen apaisada (Aa + abecedario) */
+body.page-proyecto .py-caja--fuente { aspect-ratio: 3 / 1; border: 1px solid var(--linea-suave); }
+body.page-proyecto .py-caja--fuente > img { padding: 5% 4%; }
+/* nombre de la familia encima de la muestra */
+body.page-proyecto .py-tipo-nombre--primero { margin: 0 0 12px; font-size: clamp(1.25rem, 2vw, 1.6rem); }
+
+/* antes/después: dos huecos, sin ocupar todo el ancho en escritorio */
+body.page-proyecto .py-antes-despues { max-width: 760px; }
+/* "En la mesa" con cuatro fotos: cuadrícula de 2 × 2 (sin una huérfana abajo) */
+body.page-proyecto .py-en-mesa--2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* "En la mesa" con una sola foto: apaisada, para que no ocupe una pantalla entera */
+body.page-proyecto .py-en-mesa > li:only-child .py-caja { aspect-ratio: 16 / 9; }
+@media (min-width: 768px) {
+  body.page-proyecto .py-en-mesa > li:only-child .py-caja { aspect-ratio: 21 / 9; }
+  body.page-proyecto .py-sistema { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.page-proyecto .py-aplicaciones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ── MÓDULO APP ── */
+body.page-proyecto .py-app-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(24px, 3.2vw, 40px);
+}
+body.page-proyecto .py-icono {
+  flex-shrink: 0;
+  width: clamp(72px, 9vw, 104px);
+  aspect-ratio: 1;
+  border-radius: 22%;
+  overflow: hidden;
+  background: var(--papel);
+  box-shadow: var(--sombra);
+}
+body.page-proyecto .py-icono > .py-g-btn { border-radius: 0; }
+body.page-proyecto .py-icono .py-marcador { min-height: 0; padding: 4px; }
+body.page-proyecto .py-icono .py-marcador-txt { font-size: 0.66rem; }
+body.page-proyecto .py-app-cabeza p {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--azul);
+}
+/* FLUJO: los pasos en teléfonos, 2 por fila en móvil y 4 en fila desde tablet */
+body.page-proyecto .py-flujo {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.6vw, 36px) clamp(12px, 2.4vw, 32px);
+}
+@media (min-width: 768px) {
+  body.page-proyecto .py-flujo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+body.page-proyecto .py-flujo .py-movil { max-width: 250px; margin: 0 auto; }
+body.page-proyecto .py-flujo figcaption { text-align: center; }
+body.page-proyecto .py-paso { color: var(--azul-oscuro); margin-right: 4px; }   /* rosa no llega a AA a este tamaño */
+
+/* ── MARCADORES FUERA DE LOS MÓDULOS (páginas aún sin fotos) ── */
+body.page-proyecto .py-portada > .py-marcador { border-radius: 0; }
+body.page-proyecto .py-sig-img--vacia {
+  display: block;
+  background:
+    repeating-linear-gradient(135deg, var(--linea-suave) 0 1px, transparent 1px 10px),
+    var(--crema-claro);
+  border: 1.5px dashed var(--linea);
 }
 
 /* ============================================================
@@ -656,6 +1105,8 @@ body.page-proyecto .py-visor button svg {
 /* ── MOVIMIENTO REDUCIDO ── */
 @media (prefers-reduced-motion: reduce) {
   body.page-proyecto .py-galeria.py-anim .py-g { opacity: 1; transform: none; transition: none; }
+  body.page-proyecto .py-modulo.py-anim .py-pieza,
+  body.page-proyecto .py-pieza { opacity: 1; transform: none; translate: none !important; transition: none; }
   body.page-proyecto .py-g-btn img,
   body.page-proyecto .py-sig-flecha { transition: none; }
   body.page-proyecto .py-g-btn:hover img,
@@ -751,71 +1202,7 @@ body.page-proyecto .py-pildora {
 }
 
 /* ============================================================
-   FRANJA ENCIMA DEL TEXTO INICIAL: marca del proyecto (izquierda) +
-   "Ingredientes" (derecha). En móvil, apiladas.
-   Marca: dibujo de plano técnico + "+" (o el Chu Ku Rei) + nombre; trazo rosa,
-   sin relleno, mismo grosor en los tres (non-scaling-stroke). Decorativa salvo
-   el nombre. Sin hover, sin foco, sin animación propia.
-   Ingredientes: un solo párrafo con la etiqueta en línea (<strong>), todo en rosa.
-   Rosa sobre crema = 3,93:1 (a 16–17 px y peso 400 no llega al 4,5:1 de AA).
+   EL RESULTADO: primer módulo de cada proyecto. El título del módulo dice
+   "El resultado" y la cita (rosa, como antes) va debajo, antes de las piezas.
    ============================================================ */
-body.page-proyecto .py-franja {
-  display: grid;
-  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);   /* Ingredientes arranca al 34 % y llega al margen derecho */
-  align-items: center;                                       /* centrado con la fila de la marca */
-  column-gap: 0;
-  row-gap: 16px;
-  padding-top: clamp(16px, 2.5vw, 32px);       /* más aire arriba (padding: no se funde con el margen de .py-intro) */
-  margin-bottom: clamp(44px, 5vw, 64px);       /* y abajo, hasta el texto inicial */
-}
-@media (max-width: 768px) {
-  body.page-proyecto .py-franja { grid-template-columns: minmax(0, 1fr); }
-}
-body.page-proyecto .py-marca {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 1.4vw, 16px);
-  color: var(--rosa);
-}
-body.page-proyecto .py-marca-dibujo {
-  display: block;
-  flex: 0 0 auto;
-  width: auto;
-  height: clamp(56px, 6vw, 72px);
-  overflow: visible;
-}
-body.page-proyecto .py-marca-signo {
-  display: block;
-  flex: 0 0 auto;
-  width: auto;
-  height: clamp(14px, 1.5vw, 18px);
-}
-body.page-proyecto .py-marca-simbolo {   /* Chu Ku Rei: la pincelada de /img/chu.svg, rellena */
-  display: block;
-  flex: 0 0 auto;
-  width: auto;
-  height: clamp(40px, 4.4vw, 52px);
-}
-body.page-proyecto .py-marca-dibujo *,
-body.page-proyecto .py-marca-signo * { vector-effect: non-scaling-stroke; }
-body.page-proyecto .py-marca-fino { stroke-width: 0.75; opacity: 0.55; }
-body.page-proyecto .py-marca-nombre {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 800;
-  font-size: clamp(1.5rem, 2.2vw, 1.85rem);   /* 24–30 px: rosa */
-  line-height: 1;
-  color: var(--rosa);
-  white-space: nowrap;
-}
-body.page-proyecto .py-intro .py-ingredientes {
-  margin: 0;
-  font-family: 'Urbanist', sans-serif;
-  font-size: clamp(1rem, 1.4vw, 1.0625rem);   /* 16 px en móvil, 17 px desde ~1215 px (la intro: 16–18,4 px) */
-  font-weight: 400;
-  line-height: 1.35;
-  color: var(--rosa);
-}
-body.page-proyecto .py-ingredientes strong {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 800;
-}
+body.page-proyecto .py-resultado { margin: 0 0 clamp(26px, 3.4vw, 40px); }

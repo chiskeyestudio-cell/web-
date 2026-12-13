@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wuau Estudio: web | Chiskey Estudio</title>
+<meta name="description" content="Web para Wuau Estudio, peluquería canina en Ruzafa: colores vivos, ilustración y una navegación sencilla para reservar cita sin complicaciones.">
+<link rel="canonical" href="https://www.chiskey.es/wuau/">
+<!-- compartir (Open Graph / Twitter). Imagen 1200×630 en la raíz: /og-chiskey.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chiskey Estudio">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Wuau Estudio: web | Chiskey Estudio">
+<meta property="og:description" content="Web para Wuau Estudio, peluquería canina en Ruzafa: colores vivos, ilustración y una navegación sencilla para reservar cita sin complicaciones.">
+<meta property="og:url" content="https://www.chiskey.es/wuau/">
+<meta property="og:image" content="https://www.chiskey.es/og-chiskey.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wuau Estudio: web | Chiskey Estudio">
+<meta name="twitter:description" content="Web para Wuau Estudio, peluquería canina en Ruzafa: colores vivos, ilustración y una navegación sencilla para reservar cita sin complicaciones.">
+<meta name="twitter:image" content="https://www.chiskey.es/og-chiskey.jpg">
+<link rel="icon" type="image/png" href="https://res.cloudinary.com/dxsip0hvb/image/upload/v1763985477/Recurso_101_htujm4.png">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/dxsip0hvb/image/upload/c_pad,w_180,h_180,b_white/v1763985477/Recurso_101_htujm4.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- plantilla compartida de las páginas de proyecto (scope body.page-proyecto) -->
+<link rel="stylesheet" href="/proyectos/proyecto.css">
+<!-- tarta flotante: pedir que te llamemos -->
+<link rel="stylesheet" href="/tarta/tarta.css">
+<!-- pie con contacto (solo en las páginas rediseñadas) -->
+<link rel="stylesheet" href="/pie/pie.css">
+<!-- entrada: fundido común y gestos (se apagan con ENTRADA_ACTIVA en /entrada.js) -->
+<link rel="stylesheet" href="/entrada.css">
+<script src="/entrada.js"></script>
+<!-- La comanda de Reservas (botón Reservas y "Escribirnos"): /reserva/ -->
+<link rel="stylesheet" href="/reserva/reserva.css">
+<!-- Volver arriba (botón flotante) -->
+<link rel="stylesheet" href="/subir.css">
+</head>
+<!-- data-tipo: web | branding | app | mixto (mixto = módulo web + módulo branding) -->
+<body class="page-proyecto" data-tipo="web">
+<!-- ancla de "Volver arriba": lo más alto de la página -->
+<span id="inicio" tabindex="-1"></span>
+<!-- HEADER: el del sitio; en las páginas de proyecto el logo pasa a ser el nombre del proyecto -->
+<header class="navbar">
+  <div class="logo">
+    <a href="/">
+      <img src="/assets/chiskeylogo2.png" alt="Chiskey estudio">
+    </a>
+  </div>
+  <nav class="menu">
+    <a href="#" id="menu-toggle" data-content="menu">Índice</a>
+  </nav>
+  <a href="#" class="reservas-btn" data-content="reservas">Reservas</a>
+</header>
+
+<!--
+  ============================================================
+  DATOS DEL PROYECTO: se edita solo este HTML (el diseño está en /proyectos/proyecto.css).
+    · Nombre ........... en la cinta (<div class="py-cinta">, decorativa) y en el <h1 class="py-sr"> oculto
+    · El proyecto ...... <div class="py-intro">: el texto inicial, sin título
+    · Portada .......... <figure class="py-portada">: cambiar el marcador por
+                         <img src="…" srcset="…" sizes="(min-width: 901px) 760px, 100vw" style="--foco: 50% 50%" fetchpriority="high" alt="…">
+    · La comanda ....... Folio = año · Comensal = cliente · una fila por servicio
+    · Textos ........... Ingredientes (párrafo) y La preparación (subtítulo + párrafos); El resultado (cita) abre el primer módulo
+    · Módulos .......... <section class="py-modulo" data-modulo="...">: los muestra el tipo
+                         de <body data-tipo>. Foto real = <button class="py-g-btn"><img></button>
+                         (abre el visor; --foco = encuadre; data-full = versión grande).
+                         Hueco sin foto = <div class="py-marcador"> con un comentario de qué poner.
+    · Siguiente ........ <a class="py-siguiente">: enlace, imagen, nombre y servicios
+  Orden de la navegación: izate → oliv.ia → el hogar → wuau → pan y sal → bruja guayaba → izate.
+  ============================================================
+-->
+<main class="py-main">
+  <article class="py-contenido">
+
+    <h1 class="py-sr">Wuau Estudio</h1>
+    <!-- el nombre en cinta continua, como "chiskey" en la home (8 repeticiones por grupo; decorativa) -->
+    <div class="py-cinta py-cinta--derecha fade-entrada" aria-hidden="true">
+      <div class="py-cinta-grupo"><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span></div>
+      <div class="py-cinta-grupo"><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span><span class="py-cinta-unidad">Wuau Estudio</span></div>
+    </div>
+
+    <!-- EL PROYECTO: el texto de la página, sin título visible -->
+    <div class="py-intro fade-entrada">
+      <!-- TEXTO INICIAL: quién es el cliente y cuál era el reto -->
+      <p>Wuau Estudio es una peluquería y estética canina en Ruzafa, Valencia: un espacio donde cada perro se siente cómodo, seguro y feliz. Su filosofía es ser amigables con ellos, con un equipo profesional que sabe cuidar a cada mascota. Necesitaban una web a la altura de ese trato: funcional y vistosa, pero fácil de recorrer.</p>
+    </div>
+
+    <!-- FICHA: portada + comanda escrita (solo lectura) -->
+    <section class="py-ficha" aria-label="Ficha del proyecto">
+      <figure class="py-portada">
+        <!-- PORTADA: /assets/wuau.png (la web en un portátil) -->
+        <img src="/assets/wuau.png" width="900" height="675" style="--foco: 50% 45%" fetchpriority="high"
+              alt="La web de Wuau Estudio abierta en un portátil sobre una silla de madera">
+      </figure>
+
+      <div class="proyecto-comanda" role="group" aria-labelledby="pc-titulo">
+        <div class="proyecto-comanda-cabecera">
+          <h2 class="proyecto-comanda-titulo" id="pc-titulo">La comanda</h2>
+          <!-- FOLIO: el año del proyecto -->
+          <span class="proyecto-comanda-folio">Folio 2026</span>
+        </div>
+        <dl class="proyecto-comanda-campos">
+          <!-- COMENSAL: el nombre del cliente -->
+          <div class="proyecto-comanda-campo"><dt>Comensal</dt><dd>Wuau Estudio</dd></div>
+        </dl>
+        <table class="proyecto-comanda-tabla">
+          <caption class="py-sr">Servicios servidos en Wuau Estudio</caption>
+          <colgroup><col><col><col></colgroup>
+          <thead>
+            <tr><th scope="col">Cantidad</th><th scope="col">Concepto</th><th scope="col">Importe</th></tr>
+          </thead>
+          <tbody>
+            <!-- SERVICIOS: una fila por servicio (copiar la de Web). Las filas vacías (aria-hidden) son solo papel. -->
+            <tr><td>1</td><td>Web</td><td><span aria-hidden="true">✓</span><span class="py-sr">servido</span></td></tr>
+            <tr aria-hidden="true"><td></td><td></td><td></td></tr>
+            <tr aria-hidden="true"><td></td><td></td><td></td></tr>
+            <tr aria-hidden="true"><td></td><td></td><td></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td></td><th scope="row">Total</th><td>Servido</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- INGREDIENTES y LA PREPARACIÓN: una columna -->
+    <section class="py-textos" aria-label="La receta del proyecto">
+      <!-- INGREDIENTES: la idea que sostiene la marca, en una o dos frases -->
+      <div class="py-bloque fade-entrada">
+        <h2 class="py-rotulo">Ingredientes</h2>
+        <p>Colores vivos, amigables y divertidos, y toques de ilustración sobre las fotos para reforzar una filosofía cercana y juguetona: aquí el perro es el protagonista.</p>
+      </div>
+      <div class="py-bloque fade-entrada">
+        <h2 class="py-rotulo">La preparación</h2>
+        <h3 class="py-subtitulo">Conectar, renovar y mejorar</h3>
+        <p>Wuau todavía no tenía su estética definida del todo. Partimos de lo que ya tenían, lo conectamos y lo llevamos un paso más allá: una propuesta visual renovada que conserva su esencia y le da una voz propia.</p>
+        <p>En la web cuidamos que todo se encontrara sin esfuerzo: los servicios más pedidos a la vista, el catálogo filtrado por tipo de cuidado y una calculadora para conocer el precio orientativo antes de reservar la cita.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MÓDULO WEB: el sitio en navegador + móvil y el recorrido
+         ============================================================ -->
+    <section class="py-modulo" data-modulo="web" aria-labelledby="py-wuau-web-titulo">
+      <h2 class="py-mesa-titulo fade-entrada" id="py-wuau-web-titulo">El resultado</h2>
+      <!-- EL RESULTADO: la cita del proyecto (y su web, si la hay), antes de las piezas -->
+      <div class="py-resultado fade-entrada">
+        <blockquote class="py-cita">
+          <p>Una web funcional y vistosa, que se recorre sin complicaciones y transmite lo que es Wuau: un lugar cuidado, alegre y pensado para que cada perro esté a gusto.</p>
+        </blockquote>
+        <p class="py-web"><a href="https://wuaustudio.chiskey.es/" target="_blank" rel="noopener noreferrer" aria-label="wuaustudio.es (se abre en una pestaña nueva)">wuaustudio.es</a></p>
+      </div>
+
+      <div class="py-web-escena">
+        <!-- NAVEGADOR: captura de la home (/assets/wuaupantalla1.png) -->
+        <div class="py-pieza py-navegador">
+          <div class="py-navegador-barra" aria-hidden="true"><span class="py-puntos"><i></i><i></i><i></i></span><span class="py-navegador-url"></span></div>
+          <div class="py-pantalla py-pantalla--16-9">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Portada de la web de Wuau Estudio: «Estilismo canino con carácter»">
+              <img src="/assets/wuaupantalla1.png" width="1890" height="1073" style="--foco: 50% 0%" loading="lazy" decoding="async"
+                alt="Portada de la web de Wuau Estudio: «Estilismo canino con carácter»">
+            </button>
+          </div>
+        </div>
+        <!-- MÓVIL: captura móvil de la home (/assets/wuaumovil.jpeg) -->
+        <div class="py-pieza py-movil">
+          <div class="py-movil-pantalla py-movil-pantalla--captura" style="--barra: #FFFFFF">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Portada de la web de Wuau Estudio en el móvil">
+              <img src="/assets/wuaumovil.jpeg" width="889" height="1600" style="--foco: 50% 0%" loading="lazy" decoding="async"
+                alt="Portada de la web de Wuau Estudio en el móvil">
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECORRIDO: capturas de la web (/assets/wuaupantalla2, 3 y wuaupantall4) -->
+      <ul class="py-recorrido" aria-label="Recorrido por la web">
+        <li class="py-pieza">
+          <figure>
+            <div class="py-navegador py-navegador--mini">
+              <div class="py-navegador-barra" aria-hidden="true"><span class="py-puntos"><i></i><i></i><i></i></span></div>
+              <div class="py-pantalla py-pantalla--16-9">
+                <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Sección «Lo que más piden» de la web de Wuau Estudio">
+                  <img src="/assets/wuaupantalla2.png" width="1888" height="1055" style="--foco: 50% 0%" loading="lazy" decoding="async"
+                    alt="Sección «Lo que más piden» de la web de Wuau Estudio">
+                </button>
+              </div>
+            </div>
+            <figcaption>Lo que más piden</figcaption>
+          </figure>
+        </li>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-navegador py-navegador--mini">
+              <div class="py-navegador-barra" aria-hidden="true"><span class="py-puntos"><i></i><i></i><i></i></span></div>
+              <div class="py-pantalla py-pantalla--16-9">
+                <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Catálogo de servicios de Wuau Estudio, filtrado por tipo de cuidado">
+                  <img src="/assets/wuaupantalla3.png" width="1891" height="1073" style="--foco: 50% 0%" loading="lazy" decoding="async"
+                    alt="Catálogo de servicios de Wuau Estudio, filtrado por tipo de cuidado">
+                </button>
+              </div>
+            </div>
+            <figcaption>Servicios</figcaption>
+          </figure>
+        </li>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-navegador py-navegador--mini">
+              <div class="py-navegador-barra" aria-hidden="true"><span class="py-puntos"><i></i><i></i><i></i></span></div>
+              <div class="py-pantalla py-pantalla--16-9">
+                <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Calculadora de Wuau Estudio: «¿Cuánto costará la visita?»">
+                  <img src="/assets/wuaupantall4.png" width="1887" height="1074" style="--foco: 50% 0%" loading="lazy" decoding="async"
+                    alt="Calculadora de Wuau Estudio: «¿Cuánto costará la visita?»">
+                </button>
+              </div>
+            </div>
+            <figcaption>Calculadora</figcaption>
+          </figure>
+        </li>
+      </ul>
+
+      <!-- PIE DE PÁGINA de la web (/assets/wuaupiedepagia.png) -->
+      <div class="py-pieza py-dato py-pie">
+        <p class="py-dato-rotulo">Pie de página</p>
+        <div class="py-pie-caja" style="--proporcion: 1888 / 394">
+          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Pie de página de la web de Wuau Estudio: páginas, contacto en Ruzafa y redes">
+            <img src="/assets/wuaupiedepagia.png" width="1888" height="394" style="--foco: 50% 0%" loading="lazy" decoding="async"
+              alt="Pie de página de la web de Wuau Estudio: páginas, contacto en Ruzafa y redes">
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <nav class="py-nav fade-entrada" aria-label="Más proyectos">
+      <a class="py-volver" href="/proyectos/"><span aria-hidden="true">←</span> Volver a proyectos</a>
+      <a class="py-siguiente" href="/pan-y-sal/">
+        <img class="py-sig-img" src="/assets/PANYSAL.png" alt="" loading="lazy" decoding="async" width="96" height="72">
+        <span class="py-sig-texto">
+          <span class="py-sig-label">Siguiente proyecto</span>
+          <span class="py-sig-nombre">Pan y Sal</span>
+          <span class="py-sig-serv">Web</span>
+        </span>
+        <span class="py-sig-flecha" aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+  </article>
+</main>
+
+<!-- FOOTER: el del sitio, sin tocar -->
+<footer class="footer">
+    <address class="pie-contacto">
+      <a href="mailto:estudio@chiskey.es">estudio@chiskey.es</a>
+      <a href="tel:+34623035107">+34 623 035 107</a>
+    </address>
+    <div class="social-icons overlay-social-icons">
+  <a href="https://www.instagram.com/chiskey.estudio/" target="_blank"><img src="/assets/instagram%20logo.png" alt="Instagram"></a>
+  <a href="https://www.facebook.com/profile.php?id=61583073491287" target="_blank"><img src="/assets/face%20logo.png" alt="Facebook"></a>
+  <a href="https://www.tiktok.com/@chiskey.estudio" target="_blank"><img src="/assets/tiktok%20logo.png" alt="TikTok"></a>
+  <a href="https://www.linkedin.com/company/chiskey" target="_blank"><img src="/assets/linkedin%20logo.png" alt="LinkedIn"></a>
+    </div>
+    <span>cocina digital creativa ©2027</span>
+</footer>
+
+<!-- Volver arriba: botón flotante encima de la tarta (/subir.css, /subir.js; sin JS no se ve) -->
+<button type="button" class="subir-flecha" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+
+<script src="/reserva/reserva.js"></script>
+<script src="/main.js"></script>
+<script src="/proyectos/proyecto.js"></script>
+<script src="/tarta/tarta.js" defer></script>
+<script src="/subir.js" defer></script>
+</body>
+</html>

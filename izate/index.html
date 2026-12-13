@@ -40,14 +40,15 @@
 <!-- Volver arriba (botón flotante) -->
 <link rel="stylesheet" href="/subir.css">
 </head>
-<body class="page-proyecto">
+<!-- data-tipo: web | branding | app | mixto (mixto = módulo web + módulo branding) -->
+<body class="page-proyecto" data-tipo="mixto">
 <!-- ancla de "Volver arriba": lo más alto de la página -->
 <span id="inicio" tabindex="-1"></span>
 <!-- HEADER: el del sitio; en las páginas de proyecto el logo pasa a ser el nombre del proyecto -->
 <header class="navbar">
   <div class="logo">
     <a href="/">
-      <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/v1763596790/LOGO_AZUL_CHISKEY_yu3mqz.png" alt="Chiskey estudio">
+      <img src="/assets/chiskeylogo2.png" alt="Chiskey estudio">
     </a>
   </div>
   <nav class="menu">
@@ -67,11 +68,13 @@
     · La comanda ....... Folio = año · Comensal = cliente · una fila por servicio
                          (si un dato no existe, se borra su línea; si hay herramientas,
                          se añade un campo "Indicaciones" en <dl class="proyecto-comanda-campos">)
-    · Textos ........... La preparación (subtítulo + párrafos) y El resultado (cita)
-    · La mesa servida .. un <li class="py-g"> por imagen, en orden. El grid se compone
-                         solo según cuántas haya. --foco = encuadre; data-full = versión grande
+    · Textos ........... Ingredientes (párrafo) y La preparación (subtítulo + párrafos); El resultado (cita) abre el primer módulo
+    · Módulos .......... <section class="py-modulo" data-modulo="...">: los muestra el tipo
+                         de <body data-tipo>. Foto real = <button class="py-g-btn"><img></button>
+                         (abre el visor; --foco = encuadre; data-full = versión grande).
+                         Hueco sin foto = <div class="py-marcador"> con un comentario de qué poner.
     · Siguiente ........ <a class="py-siguiente">: enlace, imagen, nombre y servicios
-  Orden de la navegación: izate → oliv.ia → el hogar → izate.
+  Orden de la navegación: izate → oliv.ia → el hogar → wuau → pan y sal → bruja guayaba → izate.
   ============================================================
 -->
 <main class="py-main">
@@ -86,20 +89,6 @@
 
     <!-- EL PROYECTO: el texto de la página, tal cual, sin título visible -->
     <div class="py-intro fade-entrada">
-      <!-- FRANJA: la marca (decorativa salvo el nombre) + Ingredientes (etiqueta en línea). Va dentro del texto inicial
-           para que las píldoras de móvil (proyecto.js) sigan justo bajo la cinta -->
-      <div class="py-franja">
-        <div class="py-marca">
-          <svg class="py-marca-dibujo" viewBox="-1 -1 36 27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path class="py-marca-fino" d="M0 0H34V21H0Z M21 0V21 M21 13H34 M26 13V21 M21 16H26 M24 13V16 M24 15H26 M25 15V16"/>
-            <path d="M0 21A21 21 0 0 1 21 0A13 13 0 0 1 34 13A8 8 0 0 1 26 21A5 5 0 0 1 21 16A3 3 0 0 1 24 13A2 2 0 0 1 26 15A1 1 0 0 1 25 16A1 1 0 0 1 24 15"/>
-            <path class="py-marca-fino" d="M0 24.5H34 M0 23.3V25.7 M21 23.3V25.7 M34 23.3V25.7"/>
-          </svg>
-          <svg class="py-marca-signo" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 0V10M0 5H10"/></svg>
-          <span class="py-marca-nombre">Izate</span>
-        </div>
-        <p class="py-ingredientes"><strong>Ingredientes</strong> Una empresa con un sentido estético formal y, al mismo tiempo, flexible, que se basa por completo en la sección áurea.</p>
-      </div>
       <p>Izate Consulting 360 es una consultoría multidisciplinar que reúne asesoría legal, técnica y financiera bajo un mismo techo, para particulares y empresas. El reto: ordenar un abanico de servicios muy amplio en una web clara que transmitiera confianza y, a la vez, agilidad digital.</p>
     </div>
 
@@ -132,8 +121,8 @@
           <tbody>
             <tr><td>1</td><td>Branding</td><td><span aria-hidden="true">✓</span><span class="py-sr">servido</span></td></tr>
             <tr><td>2</td><td>Web</td><td><span aria-hidden="true">✓</span><span class="py-sr">servido</span></td></tr>
-            <tr><td>3</td><td>Diseño</td><td><span aria-hidden="true">✓</span><span class="py-sr">servido</span></td></tr>
-            <tr><td>4</td><td>IA</td><td><span aria-hidden="true">✓</span><span class="py-sr">servido</span></td></tr>
+            <tr><td>3</td><td>IA</td><td><span aria-hidden="true">✓</span><span class="py-sr">servido</span></td></tr>
+            <tr aria-hidden="true"><td></td><td></td><td></td></tr>
             <tr aria-hidden="true"><td></td><td></td><td></td></tr>
             <tr aria-hidden="true"><td></td><td></td><td></td></tr>
           </tbody>
@@ -144,87 +133,236 @@
       </div>
     </section>
 
-    <!-- LA PREPARACIÓN y EL RESULTADO: una columna, textos tal cual -->
+    <!-- INGREDIENTES y LA PREPARACIÓN: una columna, textos tal cual -->
     <section class="py-textos" aria-label="La receta del proyecto">
+      <!-- INGREDIENTES: la idea que sostiene la marca, en una o dos frases -->
+      <div class="py-bloque fade-entrada">
+        <h2 class="py-rotulo">Ingredientes</h2>
+        <p>Una empresa con un sentido estético formal y, al mismo tiempo, flexible, que se basa por completo en la sección áurea.</p>
+      </div>
       <div class="py-bloque fade-entrada">
         <h2 class="py-rotulo">La preparación</h2>
         <h3 class="py-subtitulo">Izate AI Strategy</h3>
         <p>Partimos de entender el negocio: muchas áreas distintas, reclamaciones, derecho civil, tasaciones, inmobiliaria, construcción, financiación, que debían leerse como un todo coherente. Estructuramos esos servicios en "áreas de impacto" fáciles de recorrer, definimos un lenguaje visual sobrio pero cercano, y diseñamos una navegación que lleva al usuario de la duda a la consulta sin fricción.</p>
       </div>
-      <div class="py-bloque fade-entrada">
-        <h2 class="py-rotulo">El resultado</h2>
+    </section>
+
+    <!-- ============================================================
+         MÓDULO WEB: el sitio en navegador + móvil, el recorrido y un dato opcional
+         ============================================================ -->
+    <section class="py-modulo" data-modulo="web" aria-labelledby="py-web-titulo">
+      <h2 class="py-mesa-titulo fade-entrada" id="py-web-titulo">El resultado</h2>
+      <!-- EL RESULTADO: la cita del proyecto (y su web, si la hay), antes de las piezas -->
+      <div class="py-resultado fade-entrada">
         <blockquote class="py-cita">
           <p>Una web que ordena la oferta de Izate y la hace entendible de un vistazo, con una interfaz de atención, sistema de fichas y documentos de marca que refuerzan su enfoque multidisciplinar. El resultado proyecta lo que son: un socio estratégico con transparencia en cada paso y procesos optimizados con herramientas digitales.</p>
         </blockquote>
         <p class="py-web"><a href="https://izate.es" target="_blank" rel="noopener noreferrer" aria-label="izate.es (se abre en una pestaña nueva)">izate.es</a></p>
       </div>
-    </section>
 
-    <!-- LA MESA SERVIDA: el grid se compone solo según cuántas <li> haya (ver proyecto.css) -->
-    <section class="py-mesa" aria-labelledby="py-mesa-titulo">
-      <h2 class="py-mesa-titulo fade-entrada" id="py-mesa-titulo">La mesa servida</h2>
-      <ul class="py-galeria">
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Tarjetas de visita de Izate en azul y blanco">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777842112/izate_imagen_ok8mnl.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777842112/izate_imagen_ok8mnl.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777842112/izate_imagen_ok8mnl.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777842112/izate_imagen_ok8mnl.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777842112/izate_imagen_ok8mnl.png" loading="lazy" decoding="async"
-              alt="Tarjetas de visita de Izate en azul y blanco">
-          </button>
+      <div class="py-web-escena">
+        <!-- NAVEGADOR: captura de la home de izate.es (/assets/izate1.png) -->
+        <div class="py-pieza py-navegador">
+          <div class="py-navegador-barra" aria-hidden="true"><span class="py-puntos"><i></i><i></i><i></i></span><span class="py-navegador-url"></span></div>
+          <div class="py-pantalla py-pantalla--16-9">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Portada de la web de Izate: «Tú pones el reto; nosotros, construimos la solución», con el buscador">
+              <img src="/assets/izate1.png" width="1888" height="1074" style="--foco: 50% 0%" loading="lazy" decoding="async"
+                alt="Portada de la web de Izate: «Tú pones el reto; nosotros, construimos la solución», con el buscador">
+            </button>
+          </div>
+        </div>
+        <!-- MÓVIL: captura móvil de izate.es (/assets/izate movil.jpeg) -->
+        <div class="py-pieza py-movil">
+          <div class="py-movil-pantalla py-movil-pantalla--captura" style="--barra: #D2D2D2">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Asistente virtual de Izate en el móvil">
+              <img src="/assets/izate%20movil.jpeg" width="738" height="1325" style="--foco: 50% 0%" loading="lazy" decoding="async"
+                alt="Asistente virtual de Izate en el móvil: «Hola, soy la asistente virtual de Izate Consulting 360»">
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECORRIDO: capturas de izate.es (/assets/izate2-4.png) -->
+      <ul class="py-recorrido" aria-label="Recorrido por la web">
+        <li class="py-pieza">
+          <figure>
+            <div class="py-navegador py-navegador--mini">
+              <div class="py-navegador-barra" aria-hidden="true"><span class="py-puntos"><i></i><i></i><i></i></span></div>
+              <div class="py-pantalla py-pantalla--16-9">
+                <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Asistente virtual de Izate: panel de especialistas y chat">
+                  <img src="/assets/izate2.png" width="1888" height="1074" style="--foco: 50% 0%" loading="lazy" decoding="async"
+                    alt="Asistente virtual de Izate: panel de especialistas y chat">
+                </button>
+              </div>
+            </div>
+            <figcaption>Asistente virtual</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Logo de Izate en un sello circular">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777842200/izate_imagen3-01_dcmb9h.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777842200/izate_imagen3-01_dcmb9h.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777842200/izate_imagen3-01_dcmb9h.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777842200/izate_imagen3-01_dcmb9h.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777842200/izate_imagen3-01_dcmb9h.png" loading="lazy" decoding="async"
-              alt="Logo de Izate en un sello circular">
-          </button>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-navegador py-navegador--mini">
+              <div class="py-navegador-barra" aria-hidden="true"><span class="py-puntos"><i></i><i></i><i></i></span></div>
+              <div class="py-pantalla py-pantalla--16-9">
+                <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Sección «Nuestras áreas de impacto» de la web de Izate">
+                  <img src="/assets/izate3.png" width="1890" height="1074" style="--foco: 50% 0%" loading="lazy" decoding="async"
+                    alt="Sección «Nuestras áreas de impacto» de la web de Izate">
+                </button>
+              </div>
+            </div>
+            <figcaption>Áreas de impacto</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Logo de Izate en relieve sobre papel">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989178/izate__-01_g73jdd.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777989178/izate__-01_g73jdd.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989178/izate__-01_g73jdd.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777989178/izate__-01_g73jdd.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 45%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777989178/izate__-01_g73jdd.png" loading="lazy" decoding="async"
-              alt="Logo de Izate en relieve sobre papel">
-          </button>
-        </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Web de Izate con el chat abierto en un ordenador">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777988398/tipo_izate-01_p8udor.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777988398/tipo_izate-01_p8udor.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777988398/tipo_izate-01_p8udor.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777988398/tipo_izate-01_p8udor.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777988398/tipo_izate-01_p8udor.png" loading="lazy" decoding="async"
-              alt="Web de Izate con el chat abierto en un ordenador">
-          </button>
-        </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Carpeta y papelería de Izate sobre un escritorio con planos">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989249/izate_3-01_jjic9n.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777989249/izate_3-01_jjic9n.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989249/izate_3-01_jjic9n.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777989249/izate_3-01_jjic9n.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 55%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777989249/izate_3-01_jjic9n.png" loading="lazy" decoding="async"
-              alt="Carpeta y papelería de Izate sobre un escritorio con planos">
-          </button>
-        </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Chat de Izate en un móvil">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989053/izate_4-01_ncsyo6.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777989053/izate_4-01_ncsyo6.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989053/izate_4-01_ncsyo6.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777989053/izate_4-01_ncsyo6.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 42%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777989053/izate_4-01_ncsyo6.png" loading="lazy" decoding="async"
-              alt="Chat de Izate en un móvil">
-          </button>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-navegador py-navegador--mini">
+              <div class="py-navegador-barra" aria-hidden="true"><span class="py-puntos"><i></i><i></i><i></i></span></div>
+              <div class="py-pantalla py-pantalla--16-9">
+                <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Sección «Confianza forjada en la precisión» de la web de Izate, con 25 años de experiencia">
+                  <img src="/assets/izate4.png" width="1890" height="1069" style="--foco: 50% 0%" loading="lazy" decoding="async"
+                    alt="Sección «Confianza forjada en la precisión» de la web de Izate, con 25 años de experiencia">
+                </button>
+              </div>
+            </div>
+            <figcaption>Quiénes somos</figcaption>
+          </figure>
         </li>
       </ul>
+
+      <!-- PIE DE PÁGINA de izate.es (/assets/izate piedepagina.png) -->
+      <div class="py-pieza py-dato py-pie">
+        <p class="py-dato-rotulo">Pie de página</p>
+        <div class="py-pie-caja" style="--proporcion: 1885 / 225">
+          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Pie de página de la web de Izate: Izate Consulting 360, enlaces legales y redes">
+            <img src="/assets/izate%20piedepagina.png" width="1885" height="225" style="--foco: 50% 0%" loading="lazy" decoding="async"
+              alt="Pie de página de la web de Izate: Izate Consulting 360, enlaces legales y redes">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MÓDULO BRANDING: el sistema de marca (paleta, tipografía, aplicaciones)
+         ============================================================ -->
+    <section class="py-modulo" data-modulo="branding" aria-label="La marca">
+      <!-- línea punteada de sección, sin título -->
+      <hr class="py-mesa-linea fade-entrada">
+
+      <div class="py-sistema">
+        <div class="py-pieza py-lamina">
+          <h3 class="py-lamina-rotulo">Paleta</h3>
+          <!-- PALETA: en cada muestra, poner el color en style="--c: #RRGGBB" del <li> y el mismo HEX en el texto.
+               Ej.: <li class="py-muestra" style="--c: #1F3A5F"><span class="py-muestra-color"></span><span class="py-muestra-hex">#1F3A5F</span></li>
+               Sin --c la muestra queda rayada (marcador). Se pueden añadir o borrar <li>. -->
+          <ul class="py-muestras" aria-label="Colores de la marca">
+          <li class="py-muestra" style="--c: #F8F8F8"><span class="py-muestra-color"></span><span class="py-muestra-hex">#F8F8F8</span></li>
+          <li class="py-muestra" style="--c: #1C2E4A"><span class="py-muestra-color"></span><span class="py-muestra-hex">#1C2E4A</span></li>
+          <li class="py-muestra" style="--c: #2F4853"><span class="py-muestra-color"></span><span class="py-muestra-hex">#2F4853</span></li>
+          <li class="py-muestra" style="--c: #EAE0D5"><span class="py-muestra-color"></span><span class="py-muestra-hex">#EAE0D5</span></li>
+          <li class="py-muestra" style="--c: #6C7A89"><span class="py-muestra-color"></span><span class="py-muestra-hex">#6C7A89</span></li>
+          </ul>
+        </div>
+        <div class="py-pieza py-lamina">
+          <h3 class="py-lamina-rotulo">Tipografía</h3>
+          <!-- LÁMINA DE TIPOGRAFÍA (sin clic: no se amplía): imagen de /assets/ -->
+          <p class="py-tipo-nombre py-tipo-nombre--primero">Cabin</p>
+          <div class="py-caja py-caja--marca py-caja--fuente" style="--fondo: #FFFFFF">
+              <img src="/assets/fuente%20izate.png" width="2654" height="909" loading="lazy" decoding="async"
+                alt="Muestra de la tipografía de Izate: «Aa» y el abecedario en minúsculas">
+          </div>
+        </div>
+      </div>
+
+      <h3 class="py-modulo-rotulo">Aplicaciones</h3>
+      <!-- APLICACIONES: un <li> por pieza (foto 4:3, mín. 1200×900). Hueco sin foto = .py-marcador;
+           con foto, cambiarlo por el <button class="py-g-btn"> de cualquier otra pieza. -->
+      <ul class="py-aplicaciones">
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Logo de Izate en un sello circular">
+              <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777842200/izate_imagen3-01_dcmb9h.png"
+                srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777842200/izate_imagen3-01_dcmb9h.png 600w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777842200/izate_imagen3-01_dcmb9h.png 1000w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777842200/izate_imagen3-01_dcmb9h.png 1600w"
+                sizes="(min-width: 768px) 380px, 50vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777842200/izate_imagen3-01_dcmb9h.png" loading="lazy" decoding="async"
+                alt="Logo de Izate en un sello circular">
+            </button>
+            </div>
+            <figcaption>Logo</figcaption>
+          </figure>
+        </li>
+        <li class="py-pieza">
+        <!-- VERSIONES: provisional (logo en relieve). Ideal: lámina con las versiones del logo (color, una tinta, negativo), 4:3 -->
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Logo de Izate en relieve sobre papel">
+              <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989178/izate__-01_g73jdd.png"
+                srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777989178/izate__-01_g73jdd.png 600w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989178/izate__-01_g73jdd.png 1000w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777989178/izate__-01_g73jdd.png 1600w"
+                sizes="(min-width: 768px) 380px, 50vw" style="--foco: 50% 45%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777989178/izate__-01_g73jdd.png" loading="lazy" decoding="async"
+                alt="Logo de Izate en relieve sobre papel">
+            </button>
+            </div>
+            <figcaption>Versiones del logo</figcaption>
+          </figure>
+        </li>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Tarjetas de visita de Izate en azul y blanco">
+              <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777842112/izate_imagen_ok8mnl.png"
+                srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777842112/izate_imagen_ok8mnl.png 600w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777842112/izate_imagen_ok8mnl.png 1000w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777842112/izate_imagen_ok8mnl.png 1600w"
+                sizes="(min-width: 768px) 380px, 50vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777842112/izate_imagen_ok8mnl.png" loading="lazy" decoding="async"
+                alt="Tarjetas de visita de Izate en azul y blanco">
+            </button>
+            </div>
+            <figcaption>Papelería</figcaption>
+          </figure>
+        </li>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Carpeta y papelería de Izate sobre un escritorio con planos">
+              <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989249/izate_3-01_jjic9n.png"
+                srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777989249/izate_3-01_jjic9n.png 600w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989249/izate_3-01_jjic9n.png 1000w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777989249/izate_3-01_jjic9n.png 1600w"
+                sizes="(min-width: 768px) 380px, 50vw" style="--foco: 50% 55%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777989249/izate_3-01_jjic9n.png" loading="lazy" decoding="async"
+                alt="Carpeta y papelería de Izate sobre un escritorio con planos">
+            </button>
+            </div>
+            <figcaption>Espacio</figcaption>
+          </figure>
+        </li>
+        <!-- MOCKUP ORDENADOR: /assets/izate ordenador.png -->
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: El asistente virtual de Izate en un portátil">
+              <img src="/assets/izate%20ordenador.png" width="1195" height="896" sizes="(min-width: 768px) 380px, 50vw" style="--foco: 50% 50%" loading="lazy" decoding="async"
+                alt="El asistente virtual de Izate en un portátil">
+            </button>
+            </div>
+            <figcaption>En el ordenador</figcaption>
+          </figure>
+        </li>
+        <!-- MOCKUP MÓVIL: /assets/izate movil.png -->
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: La web de Izate en un móvil">
+              <img src="/assets/izate%20movil.png" width="1195" height="896" sizes="(min-width: 768px) 380px, 50vw" style="--foco: 50% 50%" loading="lazy" decoding="async"
+                alt="La web de Izate en un móvil">
+            </button>
+            </div>
+            <figcaption>En el móvil</figcaption>
+          </figure>
+        </li>
+      </ul>
+
     </section>
 
     <nav class="py-nav fade-entrada" aria-label="Más proyectos">
@@ -234,7 +372,7 @@
         <span class="py-sig-texto">
           <span class="py-sig-label">Siguiente proyecto</span>
           <span class="py-sig-nombre">Oliv.ia</span>
-          <span class="py-sig-serv">IA · App · Diseño</span>
+          <span class="py-sig-serv">IA · App</span>
         </span>
         <span class="py-sig-flecha" aria-hidden="true">→</span>
       </a>
@@ -246,14 +384,14 @@
 <!-- FOOTER: el del sitio, sin tocar -->
 <footer class="footer">
     <address class="pie-contacto">
-      <a href="mailto:estudio@chiskey.com">estudio@chiskey.com</a>
+      <a href="mailto:estudio@chiskey.es">estudio@chiskey.es</a>
       <a href="tel:+34623035107">+34 623 035 107</a>
     </address>
     <div class="social-icons overlay-social-icons">
-  <a href="https://www.instagram.com/chiskey.estudio/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram"></a>
-  <a href="https://www.facebook.com/profile.php?id=61583073491287" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook"></a>
-  <a href="https://www.tiktok.com/@chiskey.estudio" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/tiktok.svg" alt="TikTok"></a>
-  <a href="http://linkedin.com/in/chiskey-estudio-creativo/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn"></a>
+  <a href="https://www.instagram.com/chiskey.estudio/" target="_blank"><img src="/assets/instagram%20logo.png" alt="Instagram"></a>
+  <a href="https://www.facebook.com/profile.php?id=61583073491287" target="_blank"><img src="/assets/face%20logo.png" alt="Facebook"></a>
+  <a href="https://www.tiktok.com/@chiskey.estudio" target="_blank"><img src="/assets/tiktok%20logo.png" alt="TikTok"></a>
+  <a href="https://www.linkedin.com/company/chiskey" target="_blank"><img src="/assets/linkedin%20logo.png" alt="LinkedIn"></a>
     </div>
     <span>cocina digital creativa ©2027</span>
 </footer>

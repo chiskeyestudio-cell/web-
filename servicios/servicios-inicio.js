@@ -111,7 +111,7 @@
             scroll.scrollTop = 0;
             tituloGracias.focus();
         } catch (err) {
-            errorEl.textContent = 'No pudimos enviar la comanda. Revisen la conexión e intenten de nuevo, o escríbannos a estudio@chiskey.com.';
+            errorEl.textContent = 'No pudimos enviar la comanda. Revisen la conexión e intenten de nuevo, o escríbannos a estudio@chiskey.es.';
             errorEl.hidden = false;
         } finally {
             enviarEl.disabled = false;

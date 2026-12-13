@@ -40,14 +40,15 @@
 <!-- Volver arriba (botón flotante) -->
 <link rel="stylesheet" href="/subir.css">
 </head>
-<body class="page-proyecto">
+<!-- data-tipo: web | branding | app | mixto (mixto = módulo web + módulo branding) -->
+<body class="page-proyecto" data-tipo="app">
 <!-- ancla de "Volver arriba": lo más alto de la página -->
 <span id="inicio" tabindex="-1"></span>
 <!-- HEADER: el del sitio; en las páginas de proyecto el logo pasa a ser el nombre del proyecto -->
 <header class="navbar">
   <div class="logo">
     <a href="/">
-      <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/v1763596790/LOGO_AZUL_CHISKEY_yu3mqz.png" alt="Chiskey estudio">
+      <img src="/assets/chiskeylogo2.png" alt="Chiskey estudio">
     </a>
   </div>
   <nav class="menu">
@@ -67,11 +68,13 @@
     · La comanda ....... Folio = año · Comensal = cliente · una fila por servicio
                          (si un dato no existe, se borra su línea; si hay herramientas,
                          se añade un campo "Indicaciones" en <dl class="proyecto-comanda-campos">)
-    · Textos ........... La preparación (subtítulo + párrafos) y El resultado (cita)
-    · La mesa servida .. un <li class="py-g"> por imagen, en orden. El grid se compone
-                         solo según cuántas haya. --foco = encuadre; data-full = versión grande
+    · Textos ........... Ingredientes (párrafo) y La preparación (subtítulo + párrafos); El resultado (cita) abre el primer módulo
+    · Módulos .......... <section class="py-modulo" data-modulo="...">: los muestra el tipo
+                         de <body data-tipo>. Foto real = <button class="py-g-btn"><img></button>
+                         (abre el visor; --foco = encuadre; data-full = versión grande).
+                         Hueco sin foto = <div class="py-marcador"> con un comentario de qué poner.
     · Siguiente ........ <a class="py-siguiente">: enlace, imagen, nombre y servicios
-  Orden de la navegación: izate → oliv.ia → el hogar → izate.
+  Orden de la navegación: izate → oliv.ia → el hogar → wuau → pan y sal → bruja guayaba → izate.
   ============================================================
 -->
 <main class="py-main">
@@ -86,25 +89,6 @@
 
     <!-- EL PROYECTO: el texto de la página, tal cual, sin título visible -->
     <div class="py-intro fade-entrada">
-      <!-- FRANJA: la marca (decorativa salvo el nombre) + Ingredientes (etiqueta en línea). Va dentro del texto inicial
-           para que las píldoras de móvil (proyecto.js) sigan justo bajo la cinta -->
-      <div class="py-franja">
-        <div class="py-marca">
-          <svg class="py-marca-dibujo" viewBox="0 0 60 62" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <defs><clipPath id="py-marca-hueso"><ellipse cx="26" cy="40" rx="6.5" ry="10.5" transform="rotate(20 26 40)"/></clipPath></defs>
-            <path class="py-marca-fino" d="M26 12V68" stroke-dasharray="6 2 1 2" transform="rotate(20 26 40)"/>
-            <ellipse cx="26" cy="40" rx="14.5" ry="19.5" transform="rotate(20 26 40)"/>
-            <ellipse cx="26" cy="40" rx="6.5" ry="10.5" transform="rotate(20 26 40)"/>
-            <g class="py-marca-fino" clip-path="url(#py-marca-hueso)"><path d="M10 40L30 20M12 44L32 24M14 48L34 28M16 52L36 32M18 56L38 36M20 60L40 40"/></g>
-            <path d="M32.7 21.7C33.5 16 35 12 37.5 9"/>
-            <path d="M37.5 9C43 2.5 52 1.5 59 3C54 9.5 45 12.5 37.5 9Z"/>
-            <path class="py-marca-fino" d="M37.5 9C44 6.5 51 4.5 59 3"/>
-          </svg>
-          <svg class="py-marca-signo" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 0V10M0 5H10"/></svg>
-          <span class="py-marca-nombre">AI</span>
-        </div>
-        <p class="py-ingredientes"><strong>Ingredientes</strong> Un proyecto que busca la confianza de los usuarios jóvenes, con colores vivos y una imagen dinámica, y que al mismo tiempo conecta con la tecnología.</p>
-      </div>
       <p>Oliv.ia es una innovadora aplicación web diseñada para transformar la manera en que los usuarios descubren su próximo destino gastronómico. Desarrollada íntegramente con Streamlit, la plataforma combina el análisis avanzado de datos con potentes técnicas de Procesamiento de Lenguaje Natural (NLP) para filtrar el ruido de la red y ofrecer recomendaciones de restaurantes con un nivel de precisión personalizado.</p>
     </div>
 
@@ -137,7 +121,7 @@
           <tbody>
             <tr><td>1</td><td>IA</td><td><span aria-hidden="true">✓</span><span class="py-sr">servido</span></td></tr>
             <tr><td>2</td><td>App</td><td><span aria-hidden="true">✓</span><span class="py-sr">servido</span></td></tr>
-            <tr><td>3</td><td>Diseño</td><td><span aria-hidden="true">✓</span><span class="py-sr">servido</span></td></tr>
+            <tr aria-hidden="true"><td></td><td></td><td></td></tr>
             <tr aria-hidden="true"><td></td><td></td><td></td></tr>
             <tr aria-hidden="true"><td></td><td></td><td></td></tr>
           </tbody>
@@ -148,85 +132,111 @@
       </div>
     </section>
 
-    <!-- LA PREPARACIÓN y EL RESULTADO: una columna, textos tal cual -->
+    <!-- INGREDIENTES y LA PREPARACIÓN: una columna, textos tal cual -->
     <section class="py-textos" aria-label="La receta del proyecto">
+      <!-- INGREDIENTES: la idea que sostiene la marca, en una o dos frases -->
+      <div class="py-bloque fade-entrada">
+        <h2 class="py-rotulo">Ingredientes</h2>
+        <p>Un proyecto que busca la confianza de los usuarios jóvenes, con colores vivos y una imagen dinámica, y que al mismo tiempo conecta con la tecnología.</p>
+      </div>
       <div class="py-bloque fade-entrada">
         <h2 class="py-rotulo">La preparación</h2>
         <h3 class="py-subtitulo">Oliv.ia + Samsung</h3>
         <p>A diferencia de los buscadores convencionales, Oliv.ia extrae valor directamente de la experiencia del cliente. Utilizando el extenso dataset de Yelp, el sistema procesa y analiza miles de reseñas reales para identificar patrones, sentimientos y preferencias específicas. Esto permite que el usuario no solo reciba una lista de locales, sino que pueda explorar visualmente el ecosistema de datos y obtener sugerencias que resuenan verdaderamente con sus gustos individuales.</p>
         <p>Este desarrollo se presenta dentro del programa Samsung Innovation Campus, una iniciativa de formación de alto nivel en colaboración con la EOI (Escuela de Organización Industrial). El proyecto no solo demuestra el dominio de herramientas de análisis de datos, sino también la capacidad de convertir algoritmos complejos en una interfaz intuitiva y funcional para el usuario final.</p>
       </div>
-      <div class="py-bloque fade-entrada">
-        <h2 class="py-rotulo">El resultado</h2>
+    </section>
+
+    <!-- ============================================================
+         MÓDULO APP: logo e icono + la app en uso (sin capturas de pantalla: no las hay)
+         ============================================================ -->
+    <section class="py-modulo" data-modulo="app" aria-labelledby="py-app-titulo">
+      <h2 class="py-mesa-titulo fade-entrada" id="py-app-titulo">El resultado</h2>
+      <!-- EL RESULTADO: la cita del proyecto (y su web, si la hay), antes de las piezas -->
+      <div class="py-resultado fade-entrada">
         <blockquote class="py-cita">
           <p>"La verdadera potencia de Oliv.ia reside en su capacidad para transformar el ruido de miles de reseñas en una recomendación única. Hemos logrado que la Inteligencia Artificial no solo procese texto, sino que entienda el deseo del comensal."</p>
         </blockquote>
       </div>
-    </section>
 
-    <!-- LA MESA SERVIDA: el grid se compone solo según cuántas <li> haya (ver proyecto.css) -->
-    <section class="py-mesa" aria-labelledby="py-mesa-titulo">
-      <h2 class="py-mesa-titulo fade-entrada" id="py-mesa-titulo">La mesa servida</h2>
-      <ul class="py-galeria">
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Móvil con recomendaciones de Oliv.ia junto a platos de comida">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989892/olivia_2-01_mtcktd.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777989892/olivia_2-01_mtcktd.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989892/olivia_2-01_mtcktd.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777989892/olivia_2-01_mtcktd.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 45%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777989892/olivia_2-01_mtcktd.png" loading="lazy" decoding="async"
-              alt="Móvil con recomendaciones de Oliv.ia junto a platos de comida">
-          </button>
+      <h3 class="py-modulo-rotulo">Logo e icono</h3>
+      <!-- LOGO E ICONO: tarjetas pequeñas, sin clic (no se amplían). PNG transparentes de /assets/ sobre un color de la marca (--fondo) -->
+      <ul class="py-versiones">
+        <li class="py-pieza py-version--logo">
+          <figure>
+            <div class="py-caja py-caja--marca" style="--fondo: #DEFFC2">
+              <img src="/assets/olivialogo.png" width="1025" height="312" loading="lazy" decoding="async"
+                alt="Logotipo de Oliv.ia">
+            </div>
+            <figcaption>Logo</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Icono de Oliv.ia en la pantalla de inicio de un móvil">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989826/olivia_4-01_otqw6s.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777989826/olivia_4-01_otqw6s.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989826/olivia_4-01_otqw6s.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777989826/olivia_4-01_otqw6s.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 22%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777989826/olivia_4-01_otqw6s.png" loading="lazy" decoding="async"
-              alt="Icono de Oliv.ia en la pantalla de inicio de un móvil">
-          </button>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja py-caja--marca" style="--fondo: #353D2F">
+              <img src="/assets/olivia1logo.png" width="951" height="951" loading="lazy" decoding="async"
+                alt="Logo de Oliv.ia dentro de un círculo verde claro">
+            </div>
+            <figcaption>Versión circular</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Pantalla de búsqueda de Oliv.ia">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989922/olivia_5-01_vywlen.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777989922/olivia_5-01_vywlen.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989922/olivia_5-01_vywlen.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777989922/olivia_5-01_vywlen.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 38%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777989922/olivia_5-01_vywlen.png" loading="lazy" decoding="async"
-              alt="Pantalla de búsqueda de Oliv.ia">
-          </button>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja py-caja--marca" style="--fondo: #DEFFC2">
+              <img src="/assets/olivia%20icono.png" width="124" height="108" loading="lazy" decoding="async"
+                alt="Icono de Oliv.ia: una aceituna">
+            </div>
+            <figcaption>Icono</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Persona usando Oliv.ia en una cafetería">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777990091/Gemini_Generated_Image_bp5qisbp5qisbp5q_lzk32t.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777990091/Gemini_Generated_Image_bp5qisbp5qisbp5q_lzk32t.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777990091/Gemini_Generated_Image_bp5qisbp5qisbp5q_lzk32t.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777990091/Gemini_Generated_Image_bp5qisbp5qisbp5q_lzk32t.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777990091/Gemini_Generated_Image_bp5qisbp5qisbp5q_lzk32t.png" loading="lazy" decoding="async"
-              alt="Persona usando Oliv.ia en una cafetería">
-          </button>
+      </ul>
+
+      <h3 class="py-modulo-rotulo">En la mesa</h3>
+      <!-- EN LA MESA: la app en uso (/assets/olivia2 a olivia5), 4:3, en cuadrícula de 2 × 2 -->
+      <ul class="py-en-mesa py-en-mesa--2x2">
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Varios móviles con la pantalla de inicio de Oliv.ia sobre fondo verde">
+              <img src="/assets/olivia2.png" width="831" height="624" sizes="(min-width: 768px) 540px, 100vw" style="--foco: 50% 50%" loading="lazy" decoding="async"
+                alt="Varios móviles con la pantalla de inicio de Oliv.ia sobre fondo verde">
+            </button>
+            </div>
+            <figcaption>La app</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Varios móviles con la pantalla de inicio de Oliv.ia">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989766/olivia_1-01_qidk0j.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777989766/olivia_1-01_qidk0j.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989766/olivia_1-01_qidk0j.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777989766/olivia_1-01_qidk0j.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777989766/olivia_1-01_qidk0j.png" loading="lazy" decoding="async"
-              alt="Varios móviles con la pantalla de inicio de Oliv.ia">
-          </button>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Icono de Oliv.ia en el dock de un móvil con funda verde">
+              <img src="/assets/olivia3.png" width="2831" height="2125" sizes="(min-width: 768px) 540px, 100vw" style="--foco: 50% 50%" loading="lazy" decoding="async"
+                alt="Icono de Oliv.ia en el dock de un móvil con funda verde">
+            </button>
+            </div>
+            <figcaption>En el dock</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Icono de Oliv.ia en el dock de un móvil">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989963/olivia_3-01_kxwu4c.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777989963/olivia_3-01_kxwu4c.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777989963/olivia_3-01_kxwu4c.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777989963/olivia_3-01_kxwu4c.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 35% 70%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777989963/olivia_3-01_kxwu4c.png" loading="lazy" decoding="async"
-              alt="Icono de Oliv.ia en el dock de un móvil">
-          </button>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Icono de Oliv.ia en la pantalla de inicio de un móvil, junto a otras apps">
+              <img src="/assets/olivia4.png" width="831" height="624" sizes="(min-width: 768px) 540px, 100vw" style="--foco: 50% 50%" loading="lazy" decoding="async"
+                alt="Icono de Oliv.ia en la pantalla de inicio de un móvil, junto a otras apps">
+            </button>
+            </div>
+            <figcaption>En la pantalla de inicio</figcaption>
+          </figure>
+        </li>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Móvil con Oliv.ia abierta: «¿Buscas algo auténtico?»">
+              <img src="/assets/olivia5.png" width="2831" height="2125" sizes="(min-width: 768px) 540px, 100vw" style="--foco: 50% 50%" loading="lazy" decoding="async"
+                alt="Móvil con Oliv.ia abierta: «¿Buscas algo auténtico?»">
+            </button>
+            </div>
+            <figcaption>¿Buscas algo auténtico?</figcaption>
+          </figure>
         </li>
       </ul>
     </section>
@@ -238,7 +248,7 @@
         <span class="py-sig-texto">
           <span class="py-sig-label">Siguiente proyecto</span>
           <span class="py-sig-nombre">El hogar</span>
-          <span class="py-sig-serv">Branding · Diseño</span>
+          <span class="py-sig-serv">Branding</span>
         </span>
         <span class="py-sig-flecha" aria-hidden="true">→</span>
       </a>
@@ -250,14 +260,14 @@
 <!-- FOOTER: el del sitio, sin tocar -->
 <footer class="footer">
     <address class="pie-contacto">
-      <a href="mailto:estudio@chiskey.com">estudio@chiskey.com</a>
+      <a href="mailto:estudio@chiskey.es">estudio@chiskey.es</a>
       <a href="tel:+34623035107">+34 623 035 107</a>
     </address>
     <div class="social-icons overlay-social-icons">
-  <a href="https://www.instagram.com/chiskey.estudio/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram"></a>
-  <a href="https://www.facebook.com/profile.php?id=61583073491287" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook"></a>
-  <a href="https://www.tiktok.com/@chiskey.estudio" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/tiktok.svg" alt="TikTok"></a>
-  <a href="http://linkedin.com/in/chiskey-estudio-creativo/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn"></a>
+  <a href="https://www.instagram.com/chiskey.estudio/" target="_blank"><img src="/assets/instagram%20logo.png" alt="Instagram"></a>
+  <a href="https://www.facebook.com/profile.php?id=61583073491287" target="_blank"><img src="/assets/face%20logo.png" alt="Facebook"></a>
+  <a href="https://www.tiktok.com/@chiskey.estudio" target="_blank"><img src="/assets/tiktok%20logo.png" alt="TikTok"></a>
+  <a href="https://www.linkedin.com/company/chiskey" target="_blank"><img src="/assets/linkedin%20logo.png" alt="LinkedIn"></a>
     </div>
     <span>cocina digital creativa ©2027</span>
 </footer>

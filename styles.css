@@ -891,8 +891,9 @@ html body.page-index .footer { position: relative; }
 }
 
 .social-icons img {
-    width: 17px;
-    height: 30px;
+    width: 20px;              /* iconos cuadrados (PNG de /assets/): mismo tamaño que en móvil */
+    height: 20px;
+    object-fit: contain;      /* nunca se estiran */
     filter: invert(1);        /* 🔥 los vuelve blancos */
     opacity: 0.85;
     transition: transform 0.2s ease, opacity 0.2s ease, filter 0.3s ease; /* 🔥 delay */

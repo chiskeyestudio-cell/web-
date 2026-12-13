@@ -24,8 +24,10 @@ const modal = document.getElementById('myModal');
 const closeBtn = document.querySelector('.close-btn');
 const reservasBtn = document.querySelector('.reservas-btn');
 
-const logoOriginal = 'https://res.cloudinary.com/dxsip0hvb/image/upload/v1763595831/LOGO_BLANCO_CHISKEY_uvl5an.png';
-const logoBlanco = 'https://res.cloudinary.com/dxsip0hvb/image/upload/v1763596790/LOGO_AZUL_CHISKEY_yu3mqz.png';
+// logo de la cabecera: el mismo con el menú abierto y cerrado (/assets/chiskeylogo2.png).
+// Ojo: el toggle pone logoBlanco al ABRIR y logoOriginal al CERRAR.
+const logoOriginal = '/assets/chiskeylogo2.png';
+const logoBlanco = '/assets/chiskeylogo2.png';
 
 // ==========================================================
 // PARTE 3: FUNCIÓN PARA ACTUALIZAR CONTENIDO (CORREGIDA)

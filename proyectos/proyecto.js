@@ -1,7 +1,7 @@
 // ==========================================================
 // PÁGINA DE PROYECTO · /izate/ · /oliv_ia/ · /el_hogar/
 // Solo comportamiento: las imágenes "salen a la mesa" una tras otra
-// y el visor ampliado.
+// (galería y módulos por tipo) y el visor ampliado.
 // Todo el contenido está en el HTML de cada página.
 // No toca el modal de Reservas (#myModal): lo maneja main.js.
 // ==========================================================
@@ -32,15 +32,18 @@
 })();
 
 (function () {
-    const galeria = document.querySelector('.py-galeria');
-    if (!galeria) return;
+    // zonas con fotos: la galería "La mesa servida" y los módulos por tipo (.py-modulo).
+    // Un módulo que no es del tipo de la página (body[data-tipo]) está oculto por CSS y no cuenta.
+    const zonas = Array.from(document.querySelectorAll('.py-galeria, .py-modulo'))
+        .filter(z => getComputedStyle(z).display !== 'none');
+    if (!zonas.length) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // ── aparición al hacer scroll: una tras otra, cada 80 ms ─
     const PASO_MS = 80;
-    const items = Array.from(galeria.querySelectorAll('.py-g'));
+    const items = zonas.flatMap(z => Array.from(z.querySelectorAll('.py-g, .py-pieza')));
     if (!reduce.matches && 'IntersectionObserver' in window) {
-        galeria.classList.add('py-anim');
+        zonas.forEach(z => z.classList.add('py-anim'));
         let cola = 0;                       // las que entran juntas se sirven escalonadas
         const obs = new IntersectionObserver(entries => {
             const entrando = entries.filter(e => e.isIntersecting)
@@ -55,7 +58,8 @@
     }
 
     // ── visor ampliado ──────────────────────────────────────
-    const botones = Array.from(galeria.querySelectorAll('.py-g-btn'));
+    // todas las fotos reales (no los marcadores), en el orden de la página
+    const botones = zonas.flatMap(z => Array.from(z.querySelectorAll('.py-g-btn')));
     const fotos = botones.map(btn => {
         const img = btn.querySelector('img');
         return { img, src: img.dataset.full || img.src, alt: img.alt };

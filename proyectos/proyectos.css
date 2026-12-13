@@ -157,6 +157,22 @@ body.page-proyectos .ticket-img {
   transition: transform 1.4s var(--ease);
 }
 
+/* tarjeta de un proyecto aún sin imagen: marcador rayado en el hueco de la foto
+   (texto azul sobre papel claro: ≥ 4,5:1) */
+body.page-proyectos .ticket-img--marcador {
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(135deg, rgba(91, 108, 143, 0.16) 0 1px, transparent 1px 12px),
+    var(--ticket-papel);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  text-align: center;
+  color: #4A5A7A;
+}
+
 /* ── ETIQUETA SUPERIOR: papel pegado a la esquina, siempre visible ── */
 body.page-proyectos .ticket-etiqueta {
   position: absolute;

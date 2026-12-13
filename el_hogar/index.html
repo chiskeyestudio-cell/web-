@@ -40,14 +40,15 @@
 <!-- Volver arriba (botón flotante) -->
 <link rel="stylesheet" href="/subir.css">
 </head>
-<body class="page-proyecto">
+<!-- data-tipo: web | branding | app | mixto (mixto = módulo web + módulo branding) -->
+<body class="page-proyecto" data-tipo="branding">
 <!-- ancla de "Volver arriba": lo más alto de la página -->
 <span id="inicio" tabindex="-1"></span>
 <!-- HEADER: el del sitio; en las páginas de proyecto el logo pasa a ser el nombre del proyecto -->
 <header class="navbar">
   <div class="logo">
     <a href="/">
-      <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/v1763596790/LOGO_AZUL_CHISKEY_yu3mqz.png" alt="Chiskey estudio">
+      <img src="/assets/chiskeylogo2.png" alt="Chiskey estudio">
     </a>
   </div>
   <nav class="menu">
@@ -67,11 +68,13 @@
     · La comanda ....... Folio = año · Comensal = cliente · una fila por servicio
                          (si un dato no existe, se borra su línea; si hay herramientas,
                          se añade un campo "Indicaciones" en <dl class="proyecto-comanda-campos">)
-    · Textos ........... La preparación (subtítulo + párrafos) y El resultado (cita)
-    · La mesa servida .. un <li class="py-g"> por imagen, en orden. El grid se compone
-                         solo según cuántas haya. --foco = encuadre; data-full = versión grande
+    · Textos ........... Ingredientes (párrafo) y La preparación (subtítulo + párrafos); El resultado (cita) abre el primer módulo
+    · Módulos .......... <section class="py-modulo" data-modulo="...">: los muestra el tipo
+                         de <body data-tipo>. Foto real = <button class="py-g-btn"><img></button>
+                         (abre el visor; --foco = encuadre; data-full = versión grande).
+                         Hueco sin foto = <div class="py-marcador"> con un comentario de qué poner.
     · Siguiente ........ <a class="py-siguiente">: enlace, imagen, nombre y servicios
-  Orden de la navegación: izate → oliv.ia → el hogar → izate.
+  Orden de la navegación: izate → oliv.ia → el hogar → wuau → pan y sal → bruja guayaba → izate.
   ============================================================
 -->
 <main class="py-main">
@@ -86,24 +89,6 @@
 
     <!-- EL PROYECTO: el texto de la página, tal cual, sin título visible -->
     <div class="py-intro fade-entrada">
-      <!-- FRANJA: la marca (decorativa salvo el nombre) + Ingredientes (etiqueta en línea). Va dentro del texto inicial
-           para que las píldoras de móvil (proyecto.js) sigan justo bajo la cinta -->
-      <div class="py-franja">
-        <!-- marca solo dibujo (el nombre ya está en el h1 y en la cinta): toda decorativa -->
-        <div class="py-marca" aria-hidden="true">
-          <!-- casa (ref. /img/casaejemplo.png): hastial con alero, faldón a la derecha y chimenea;
-               líneas de construcción finas: eje del hastial y cota de la planta -->
-          <svg class="py-marca-dibujo" viewBox="1 -1.5 45 45" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path class="py-marca-fino" d="M14 -1V42.5" stroke-dasharray="6 2 1 2"/>
-            <path d="M4 19L14 6L24 19 M14 6H32L42 19H24 M25 6V0.5H29V6 M6.5 15.75V36H39.5V19 M21.5 15.75V36"/>
-            <path class="py-marca-fino" d="M6.5 40H39.5 M6.5 38.8V41.2 M21.5 38.8V41.2 M39.5 38.8V41.2"/>
-          </svg>
-          <svg class="py-marca-signo" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 0V10M0 5H10"/></svg>
-          <!-- Chu Ku Rei: /img/chu.svg, recortado al símbolo -->
-          <svg class="py-marca-simbolo" viewBox="270 158 137 160" fill="currentColor" aria-hidden="true" focusable="false"><path d="M296.24,277.78c-11.1-23.16-6.99-49.53,17-58.18,7.19-2.59,14.05-3.7,21.75-4.51-.26-2,1.15-4.97.78-6.64-1.15-5.27-.33-9.05,1.05-14.2,1.87-6.98.41-16.33,2.96-24.39l-21.71-2.87c-3.46-.46-7.01,1.42-10.94.41s-7.66.83-11.44,1.46l-5.59.94c-5.01-1.81-9.75-2.16-15.36-1.73-2.5.19-2.32-3.31.04-2.46,3.09-2.11,5.74-1.66,8.69-1.91l14.79-1.28c3.63-.32,6.28-1.05,9.92-1.02,11.63.08,25.84.87,34.66,7.91-1.73,3.21-1.54,6.6-.34,10.55.95,3.14-1.06,7.57-.87,11.01.44,8.03.25,15.22-.53,23.87,5.06-.19,9.54,1.71,14.27,2.04,19.43,1.35,34.67,13.43,42.53,31.07,9.97,22.37,7.33,39.45-8.84,57.44-5.37,5.97-12.85,8.97-20.92,8.24l-23-2.09c-1.18-.11-2.44-.18-3.13.29-.55.37-.83,1.42-1.36,2.78-1.64-5.28-2.45-10.56-2.91-16.53-16.6-1.13-34.09-4.73-41.5-20.18ZM341.37,310.31c3.94-.99,6.46-1.01,9.74-.61,14.8,1.85,24.77,2.98,35.4-7.95,11.26-11.58,16.21-27.82,10.61-43.46-8.56-23.91-30.77-37.64-55.83-37.44.33,6.82,1.14,12.11.24,18.02,11.79.74,28.16,3.03,33.51,11.74,8.5,13.84,3.74,32.53-9.01,41.54-7.12,5.03-15.87,5.39-23.94,5.89l-.69,12.27ZM336.86,292.14l.21-5.19c-8.91.23-16.71-4.62-21.01-11.34-4.97-7.78-5.85-17-1.77-24.95s12.4-11.48,21.41-11.61c.44-6.04.59-11.53.41-17.64-14.02.69-28.13,2.45-35.51,14.14-5.37,8.5-5.86,16.68-3.46,25.98,2.14,8.29,4.32,17.1,11.46,22.49,8.05,6.07,18.35,7.47,28.26,8.12ZM325.66,264.29c.61-5.25,6.31-7.46,10.13-8.97,0-4.2-.2-7.63.07-11.5-7.47.2-14.66,3.54-17.61,10.65-2.64,6.37-1.37,13.22,2.79,19.18,3.15,4.51,8.69,8.28,15.73,8.38l.34-10.46c-4.93,1.36-12.1-1.65-11.45-7.28ZM342.37,292.06c6.44-.69,13.14-1.13,18.81-4.76,7.46-4.77,12.66-13.94,12.87-22.59.41-17.17-16.42-19.84-32.47-20.55l1.24,10.41c5.98-.38,11.01,1.79,13.71,6.03s3.03,9.3.84,13.97c-2.85,6.1-8.26,9.52-14.52,11.57-.94.86-1.3,3.75-.47,5.92ZM337.3,269.59l-.2-10.89c-3.61.58-8.84,2.9-8.93,6.65-.1,4.31,6.39,6.08,9.13,4.24ZM353.71,270.7c.98-3.71.05-7.25-1.92-9.35-2.09-2.22-4.97-3.4-9.34-3.08l-.3,22.83c4.84-1.48,10.02-4.56,11.56-10.4Z"/></svg>
-        </div>
-        <p class="py-ingredientes"><strong>Ingredientes</strong> Un espacio de cuerpo consciente. La imagen es una casa que evoca la calidez de un hogar, combinada con el Chu Ku Rei. Colores familiares del mundo del bienestar, pero atractivos para un público nuevo, arriesgado y distinto.</p>
-      </div>
       <p>Bienvenidos a un santuario diseñado para la reconexión, un espacio donde el cuerpo y la mente finalmente encuentran su centro. Creemos que el bienestar no es un destino, sino una práctica constante; por ello, nuestras sesiones de yoga y pilates, la profundidad terapéutica de nuestros masajes y nuestra selección de productos para el ritual diario no son elementos aislados, sino piezas de un mismo engranaje.</p>
     </div>
 
@@ -135,7 +120,7 @@
           </thead>
           <tbody>
             <tr><td>1</td><td>Branding</td><td><span aria-hidden="true">✓</span><span class="py-sr">servido</span></td></tr>
-            <tr><td>2</td><td>Diseño</td><td><span aria-hidden="true">✓</span><span class="py-sr">servido</span></td></tr>
+            <tr aria-hidden="true"><td></td><td></td><td></td></tr>
             <tr aria-hidden="true"><td></td><td></td><td></td></tr>
             <tr aria-hidden="true"><td></td><td></td><td></td></tr>
             <tr aria-hidden="true"><td></td><td></td><td></td></tr>
@@ -147,96 +132,210 @@
       </div>
     </section>
 
-    <!-- LA PREPARACIÓN y EL RESULTADO: una columna, textos tal cual -->
+    <!-- INGREDIENTES y LA PREPARACIÓN: una columna, textos tal cual -->
     <section class="py-textos" aria-label="La receta del proyecto">
+      <!-- INGREDIENTES: la idea que sostiene la marca, en una o dos frases -->
+      <div class="py-bloque fade-entrada">
+        <h2 class="py-rotulo">Ingredientes</h2>
+        <p>Un espacio de cuerpo consciente. La imagen es una casa que evoca la calidez de un hogar, combinada con el Chu Ku Rei. Colores familiares del mundo del bienestar, pero atractivos para un público nuevo, arriesgado y distinto.</p>
+      </div>
       <div class="py-bloque fade-entrada">
         <h2 class="py-rotulo">La preparación</h2>
         <h3 class="py-subtitulo">Filosofía del cuerpo consciente</h3>
         <p>Todo en nuestro estudio convive bajo una premisa innegociable: la filosofía del cuerpo consciente. Aquí te invitamos a desacelerar el ritmo, a habitar tu estructura con presencia y a transformar tu rutina en un acto de respeto y cuidado hacia ti mismo.</p>
       </div>
-      <div class="py-bloque fade-entrada">
-        <h2 class="py-rotulo">El resultado</h2>
+    </section>
+
+    <!-- ============================================================
+         MÓDULO BRANDING: el sistema de marca (paleta, tipografía, aplicaciones)
+         ============================================================ -->
+    <section class="py-modulo" data-modulo="branding" aria-labelledby="py-hogar-marca-titulo">
+      <h2 class="py-mesa-titulo fade-entrada" id="py-hogar-marca-titulo">El resultado</h2>
+      <!-- EL RESULTADO: la cita del proyecto (y su web, si la hay), antes de las piezas -->
+      <div class="py-resultado fade-entrada">
         <blockquote class="py-cita">
           <p>"Al final, el hogar no es solo un lugar, sino el ritual de regreso a uno mismo; un espacio diseñado para que cada gesto diario sea un acto de consciencia."</p>
         </blockquote>
       </div>
-    </section>
 
-    <!-- LA MESA SERVIDA: el grid se compone solo según cuántas <li> haya (ver proyecto.css) -->
-    <section class="py-mesa" aria-labelledby="py-mesa-titulo">
-      <h2 class="py-mesa-titulo fade-entrada" id="py-mesa-titulo">La mesa servida</h2>
-      <ul class="py-galeria">
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Mujer meditando con la camiseta de El hogar">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777836488/el_hogar_imagen-01_vyfzuh.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777836488/el_hogar_imagen-01_vyfzuh.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777836488/el_hogar_imagen-01_vyfzuh.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777836488/el_hogar_imagen-01_vyfzuh.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777836488/el_hogar_imagen-01_vyfzuh.png" loading="lazy" decoding="async"
-              alt="Mujer meditando con la camiseta de El hogar">
-          </button>
+      <div class="py-sistema">
+        <div class="py-pieza py-lamina">
+          <h3 class="py-lamina-rotulo">Paleta</h3>
+          <!-- PALETA: en cada muestra, poner el color en style="--c: #RRGGBB" del <li> y el mismo HEX en el texto.
+               Ej.: <li class="py-muestra" style="--c: #1F3A5F"><span class="py-muestra-color"></span><span class="py-muestra-hex">#1F3A5F</span></li>
+               Sin --c la muestra queda rayada (marcador). Se pueden añadir o borrar <li>. -->
+          <ul class="py-muestras" aria-label="Colores de la marca">
+          <li class="py-muestra" style="--c: #5F113D"><span class="py-muestra-color"></span><span class="py-muestra-hex">#5F113D</span></li>
+          <li class="py-muestra" style="--c: #EDB619"><span class="py-muestra-color"></span><span class="py-muestra-hex">#EDB619</span></li>
+          <li class="py-muestra" style="--c: #1D1E1C"><span class="py-muestra-color"></span><span class="py-muestra-hex">#1D1E1C</span></li>
+          <li class="py-muestra" style="--c: #B9A490"><span class="py-muestra-color"></span><span class="py-muestra-hex">#B9A490</span></li>
+          </ul>
+        </div>
+        <div class="py-pieza py-lamina">
+          <h3 class="py-lamina-rotulo">Tipografía</h3>
+          <!-- LÁMINA DE TIPOGRAFÍA (sin clic: no se amplía): imagen de /assets/ (Harrington no está en Google Fonts: como texto, la mayoría vería otra fuente) -->
+          <p class="py-tipo-nombre py-tipo-nombre--primero">Harrington</p>
+          <div class="py-caja py-caja--marca py-caja--fuente" style="--fondo: #FFFFFF">
+              <img src="/assets/fuente%20el%20hogar.png" width="2681" height="887" loading="lazy" decoding="async"
+                alt="Muestra de la tipografía Harrington: «Aa» y el abecedario en minúsculas">
+          </div>
+        </div>
+      </div>
+
+      <h3 class="py-modulo-rotulo">Logo y versiones</h3>
+      <ul class="py-versiones">
+        <!-- LOGO Y VERSIONES: tarjetas pequeñas (fila propia, no compiten con las fotos). Sin clic: no se amplían.
+             PNG transparentes de /assets/, sobre un color de la paleta (--fondo).
+             elhogar-logo.png es una copia recortada de "el hogarlogo.png" (el original trae un "1" en la esquina). -->
+        <li class="py-pieza py-version--logo">
+          <figure>
+            <div class="py-caja py-caja--marca" style="--fondo: #5F113D">
+              <img src="/assets/elhogar-logo.png" width="2485" height="1045" loading="lazy" decoding="async"
+                alt="Logotipo de El hogar en dorado">
+            </div>
+            <figcaption>Logo</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Bolsa de tela con el logo de El hogar">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991559/elhogar_1-01_y6klc3.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777991559/elhogar_1-01_y6klc3.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991559/elhogar_1-01_y6klc3.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777991559/elhogar_1-01_y6klc3.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 62%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777991559/elhogar_1-01_y6klc3.png" loading="lazy" decoding="async"
-              alt="Bolsa de tela con el logo de El hogar">
-          </button>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja py-caja--marca" style="--fondo: #1D1E1C">
+              <img src="/assets/elhogarversion1.png" width="846" height="736" loading="lazy" decoding="async"
+                alt="Versión reducida del logo de El hogar, «elh» con el símbolo">
+            </div>
+            <figcaption>Versión reducida</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Tres carteles de El hogar enmarcados">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991391/elhogar_3-01_scrl0x.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777991391/elhogar_3-01_scrl0x.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991391/elhogar_3-01_scrl0x.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777991391/elhogar_3-01_scrl0x.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777991391/elhogar_3-01_scrl0x.png" loading="lazy" decoding="async"
-              alt="Tres carteles de El hogar enmarcados">
-          </button>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja py-caja--marca" style="--fondo: #5F113D">
+              <img src="/assets/elhogarversion2.png" width="351" height="736" loading="lazy" decoding="async"
+                alt="Símbolo de El hogar, el Chu Ku Rei">
+            </div>
+            <figcaption>Símbolo</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Mujer de espaldas moviendo las manos">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991751/elhogar_4-01_fq3wsr.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777991751/elhogar_4-01_fq3wsr.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991751/elhogar_4-01_fq3wsr.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777991751/elhogar_4-01_fq3wsr.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 40%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777991751/elhogar_4-01_fq3wsr.png" loading="lazy" decoding="async"
-              alt="Mujer de espaldas moviendo las manos">
-          </button>
+      </ul>
+
+      <h3 class="py-modulo-rotulo">Aplicaciones</h3>
+      <!-- APLICACIONES: un <li> por pieza (foto 4:3, mín. 1200×900). Hueco sin foto = .py-marcador;
+           con foto, cambiarlo por el <button class="py-g-btn"> de cualquier otra pieza. -->
+      <ul class="py-aplicaciones">
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Tarjetas con el logo dorado de El hogar">
+              <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991429/elhogar_2-01_gajsh0.png"
+                srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777991429/elhogar_2-01_gajsh0.png 600w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991429/elhogar_2-01_gajsh0.png 1000w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777991429/elhogar_2-01_gajsh0.png 1600w"
+                sizes="(min-width: 768px) 380px, 50vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777991429/elhogar_2-01_gajsh0.png" loading="lazy" decoding="async"
+                alt="Tarjetas con el logo dorado de El hogar">
+            </button>
+            </div>
+            <figcaption>Papelería</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Tarjetas con el logo dorado de El hogar">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991429/elhogar_2-01_gajsh0.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777991429/elhogar_2-01_gajsh0.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991429/elhogar_2-01_gajsh0.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777991429/elhogar_2-01_gajsh0.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777991429/elhogar_2-01_gajsh0.png" loading="lazy" decoding="async"
-              alt="Tarjetas con el logo dorado de El hogar">
-          </button>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Tarjeta de El hogar junto a piedras">
+              <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991309/elhogar_5-01_togpbw.png"
+                srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777991309/elhogar_5-01_togpbw.png 600w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991309/elhogar_5-01_togpbw.png 1000w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777991309/elhogar_5-01_togpbw.png 1600w"
+                sizes="(min-width: 768px) 380px, 50vw" style="--foco: 45% 60%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777991309/elhogar_5-01_togpbw.png" loading="lazy" decoding="async"
+                alt="Tarjeta de El hogar junto a piedras">
+            </button>
+            </div>
+            <figcaption>Papelería</figcaption>
+          </figure>
         </li>
-        <li class="py-g">
-          <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Tarjeta de El hogar junto a piedras">
-            <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991309/elhogar_5-01_togpbw.png"
-              srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777991309/elhogar_5-01_togpbw.png 600w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991309/elhogar_5-01_togpbw.png 1000w,
-                      https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777991309/elhogar_5-01_togpbw.png 1600w"
-              sizes="(min-width: 1024px) 560px, 100vw" style="--foco: 45% 60%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777991309/elhogar_5-01_togpbw.png" loading="lazy" decoding="async"
-              alt="Tarjeta de El hogar junto a piedras">
-          </button>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Bolsa de tela con el logo de El hogar">
+              <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991559/elhogar_1-01_y6klc3.png"
+                srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777991559/elhogar_1-01_y6klc3.png 600w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991559/elhogar_1-01_y6klc3.png 1000w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777991559/elhogar_1-01_y6klc3.png 1600w"
+                sizes="(min-width: 768px) 380px, 50vw" style="--foco: 50% 62%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777991559/elhogar_1-01_y6klc3.png" loading="lazy" decoding="async"
+                alt="Bolsa de tela con el logo de El hogar">
+            </button>
+            </div>
+            <figcaption>Packaging</figcaption>
+          </figure>
+        </li>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Tres carteles de El hogar enmarcados">
+              <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991391/elhogar_3-01_scrl0x.png"
+                srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777991391/elhogar_3-01_scrl0x.png 600w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991391/elhogar_3-01_scrl0x.png 1000w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777991391/elhogar_3-01_scrl0x.png 1600w"
+                sizes="(min-width: 768px) 380px, 50vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777991391/elhogar_3-01_scrl0x.png" loading="lazy" decoding="async"
+                alt="Tres carteles de El hogar enmarcados">
+            </button>
+            </div>
+            <figcaption>Cartelería</figcaption>
+          </figure>
+        </li>
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Mujer meditando con la camiseta de El hogar">
+              <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777836488/el_hogar_imagen-01_vyfzuh.png"
+                srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777836488/el_hogar_imagen-01_vyfzuh.png 600w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777836488/el_hogar_imagen-01_vyfzuh.png 1000w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777836488/el_hogar_imagen-01_vyfzuh.png 1600w"
+                sizes="(min-width: 768px) 380px, 50vw" style="--foco: 50% 50%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777836488/el_hogar_imagen-01_vyfzuh.png" loading="lazy" decoding="async"
+                alt="Mujer meditando con la camiseta de El hogar">
+            </button>
+            </div>
+            <figcaption>Textil</figcaption>
+          </figure>
+        </li>
+        <!-- TEXTIL 2: /assets/el-hogar-textil.png (500×625) -->
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Camiseta blanca de El hogar con el logo dorado en la espalda">
+              <img src="/assets/el-hogar-textil.png" width="500" height="625" sizes="(min-width: 768px) 380px, 50vw" style="--foco: 50% 72%" loading="lazy" decoding="async"
+                alt="Camiseta blanca de El hogar con el logo dorado en la espalda">
+            </button>
+            </div>
+            <figcaption>Textil</figcaption>
+          </figure>
+        </li>
+      </ul>
+
+      <h3 class="py-modulo-rotulo">En la mesa</h3>
+      <ul class="py-en-mesa">
+        <li class="py-pieza">
+          <figure>
+            <div class="py-caja">
+            <button type="button" class="py-g-btn" aria-label="Ampliar imagen: Mujer de espaldas moviendo las manos">
+              <img src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991751/elhogar_4-01_fq3wsr.png"
+                srcset="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_600/v1777991751/elhogar_4-01_fq3wsr.png 600w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1000/v1777991751/elhogar_4-01_fq3wsr.png 1000w,
+                        https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_1600/v1777991751/elhogar_4-01_fq3wsr.png 1600w"
+                sizes="(min-width: 1024px) 1100px, 100vw" style="--foco: 50% 40%" data-full="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_2000/v1777991751/elhogar_4-01_fq3wsr.png" loading="lazy" decoding="async"
+                alt="Mujer de espaldas moviendo las manos">
+            </button>
+            </div>
+          </figure>
         </li>
       </ul>
     </section>
 
     <nav class="py-nav fade-entrada" aria-label="Más proyectos">
       <a class="py-volver" href="/proyectos/"><span aria-hidden="true">←</span> Volver a proyectos</a>
-      <a class="py-siguiente" href="/izate/">
-        <img class="py-sig-img" src="https://res.cloudinary.com/dxsip0hvb/image/upload/f_auto,q_auto,w_300/v1777836504/izate_imagen_k0q4fu.png" alt="" loading="lazy" decoding="async" width="96" height="72">
+      <a class="py-siguiente" href="/wuau/">
+        <img class="py-sig-img" src="/assets/wuau.png" alt="" loading="lazy" decoding="async" width="96" height="72">
         <span class="py-sig-texto">
           <span class="py-sig-label">Siguiente proyecto</span>
-          <span class="py-sig-nombre">Izate</span>
-          <span class="py-sig-serv">Branding · Web · Diseño · IA</span>
+          <span class="py-sig-nombre">Wuau Estudio</span>
+          <span class="py-sig-serv">Web</span>
         </span>
         <span class="py-sig-flecha" aria-hidden="true">→</span>
       </a>
@@ -248,14 +347,14 @@
 <!-- FOOTER: el del sitio, sin tocar -->
 <footer class="footer">
     <address class="pie-contacto">
-      <a href="mailto:estudio@chiskey.com">estudio@chiskey.com</a>
+      <a href="mailto:estudio@chiskey.es">estudio@chiskey.es</a>
       <a href="tel:+34623035107">+34 623 035 107</a>
     </address>
     <div class="social-icons overlay-social-icons">
-  <a href="https://www.instagram.com/chiskey.estudio/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram"></a>
-  <a href="https://www.facebook.com/profile.php?id=61583073491287" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook"></a>
-  <a href="https://www.tiktok.com/@chiskey.estudio" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/tiktok.svg" alt="TikTok"></a>
-  <a href="http://linkedin.com/in/chiskey-estudio-creativo/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn"></a>
+  <a href="https://www.instagram.com/chiskey.estudio/" target="_blank"><img src="/assets/instagram%20logo.png" alt="Instagram"></a>
+  <a href="https://www.facebook.com/profile.php?id=61583073491287" target="_blank"><img src="/assets/face%20logo.png" alt="Facebook"></a>
+  <a href="https://www.tiktok.com/@chiskey.estudio" target="_blank"><img src="/assets/tiktok%20logo.png" alt="TikTok"></a>
+  <a href="https://www.linkedin.com/company/chiskey" target="_blank"><img src="/assets/linkedin%20logo.png" alt="LinkedIn"></a>
     </div>
     <span>cocina digital creativa ©2027</span>
 </footer>
