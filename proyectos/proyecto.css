@@ -599,8 +599,11 @@ body.page-proyecto .py-recorrido {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: clamp(14px, 2vw, 24px);
 }
-/* recorrido con 4 pantallas: 2 × 2 hasta escritorio, 4 en fila desde 1024 px (sin una huérfana) */
-body.page-proyecto .py-recorrido:has(> li:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* recorrido con 4 pantallas: una debajo de otra en móvil (como las demás), 2 × 2 en tablet,
+   4 en fila desde 1024 px (sin una huérfana) */
+@media (min-width: 600px) {
+  body.page-proyecto .py-recorrido:has(> li:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 1024px) {
   body.page-proyecto .py-recorrido:has(> li:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -659,8 +662,8 @@ body.page-proyecto .py-dato-texto { margin: 6px 0 0; font-weight: 600; color: va
     position: relative;
     right: auto;
     bottom: auto;
-    width: min(44%, 190px);
-    margin: -36px 6% 0 auto;
+    width: min(62%, 250px);      /* móvil: más grande y centrado bajo el navegador, sin pisarlo */
+    margin: clamp(20px, 5vw, 32px) auto 0;
   }
 }
 
@@ -814,8 +817,15 @@ body.page-proyecto .py-versiones .py-version--logo .py-caja--marca > img { paddi
 body.page-proyecto .py-versiones--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 300px; }
 body.page-proyecto .py-versiones--dos .py-caja--marca { border: 1px solid var(--linea-suave); }
 body.page-proyecto .py-versiones--dos .py-caja--marca > img { padding: 12%; }
-/* logos antes de las pantallas de la web: aire hasta el navegador */
-body.page-proyecto .py-versiones + .py-web-escena { margin-top: clamp(36px, 4.5vw, 56px); }
+/* cuatro piezas (logo, versión, versión horizontal ancha, icono): 2 × 2 en móvil; en fila desde tablet,
+   con la versión horizontal en doble ancho. Las cajas, a la misma altura que en las demás páginas */
+body.page-proyecto .py-versiones--cuatro { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+@media (min-width: 768px) {
+  body.page-proyecto .py-versiones--cuatro { grid-template-columns: 1fr 1fr 2fr 1fr; }
+}
+body.page-proyecto .py-versiones--cuatro .py-version--ancha .py-caja--marca > img { padding: 14% 8%; }
+/* logos primero (tras El resultado): aire hasta lo que sigue (navegador o paleta) */
+body.page-proyecto .py-versiones + :is(.py-web-escena, .py-sistema) { margin-top: clamp(36px, 4.5vw, 56px); }
 /* muestra de tipografía como imagen apaisada (Aa + abecedario) */
 body.page-proyecto .py-caja--fuente { aspect-ratio: 3 / 1; border: 1px solid var(--linea-suave); }
 body.page-proyecto .py-caja--fuente > img { padding: 5% 4%; }
@@ -977,6 +987,18 @@ body.page-proyecto .py-visor {
   color: var(--crema-claro);
   animation: pyFundido 0.25s ease both;
 }
+/* VISOR DE LOGOS (solo móvil, lo crea proyecto.js): la tarjeta del logo en grande, con su fondo, no el PNG transparente */
+body.page-proyecto .py-visor-marca {
+  width: min(100%, 560px);
+  max-height: calc(100% - 64px);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+}
+body.page-proyecto .py-visor-marca img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 767px) {
+  body.page-proyecto .py-versiones .py-caja--marca[role="button"] { cursor: pointer; }
+}
 /* sin esto, display:grid le gana a [hidden] y el visor tapa la página */
 body.page-proyecto .py-visor[hidden] { display: none; }
 @keyframes pyFundido { from { opacity: 0; } to { opacity: 1; } }
@@ -1032,6 +1054,7 @@ body.page-proyecto .py-visor button {
   transition: background-color 0.2s ease;
 }
 body.page-proyecto .py-visor button:hover { background: var(--rosa); }
+body.page-proyecto .py-visor button[hidden] { display: none; }   /* visor de logos con un solo logo: sin flechas */
 body.page-proyecto .py-visor button svg {
   width: 22px;
   height: 22px;

@@ -147,6 +147,117 @@
     });
 })();
 
+// ── LOGOS EN MÓVIL (solo ≤767 px): tocar una tarjeta de logo la abre en grande,
+//    tal cual se ve en la página (con su caja de color), no el PNG transparente.
+//    En tablet y escritorio las tarjetas de logo no tienen clic.
+(function () {
+    const cajas = Array.from(document.querySelectorAll('.py-versiones .py-caja--marca'))
+        .filter(c => { const m = c.closest('.py-modulo'); return !m || getComputedStyle(m).display !== 'none'; });
+    if (!cajas.length) return;
+    const movil = window.matchMedia('(max-width: 767px)');
+
+    const icono = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+    const visor = document.createElement('div');
+    visor.className = 'py-visor py-visor--marca';
+    visor.hidden = true;
+    visor.setAttribute('role', 'dialog');
+    visor.setAttribute('aria-modal', 'true');
+    visor.setAttribute('aria-label', 'Logo ampliado');
+    visor.innerHTML =
+        '<button type="button" class="py-visor-cerrar" aria-label="Cerrar">' + icono('M18 6 6 18M6 6l12 12') + '</button>' +
+        '<button type="button" class="py-visor-ant" aria-label="Logo anterior">' + icono('M15 5l-7 7 7 7') + '</button>' +
+        '<figure class="py-visor-fig">' +
+            '<div class="py-visor-marca"></div>' +
+            '<figcaption class="py-visor-pie"><span class="py-visor-alt"></span><span class="py-visor-contador" aria-live="polite"></span></figcaption>' +
+        '</figure>' +
+        '<button type="button" class="py-visor-sig" aria-label="Logo siguiente">' + icono('M9 5l7 7-7 7') + '</button>';
+    document.body.appendChild(visor);
+    const marca = visor.querySelector('.py-visor-marca');
+    const altEl = visor.querySelector('.py-visor-alt');
+    const contadorEl = visor.querySelector('.py-visor-contador');
+    const cerrarEl = visor.querySelector('.py-visor-cerrar');
+    const antEl = visor.querySelector('.py-visor-ant');
+    const sigEl = visor.querySelector('.py-visor-sig');
+    antEl.hidden = sigEl.hidden = cajas.length < 2;
+    let actual = 0, opener = null;
+
+    function mostrar(i) {
+        actual = (i + cajas.length) % cajas.length;
+        const caja = cajas[actual];
+        const img = caja.querySelector('img');
+        const r = caja.getBoundingClientRect();
+        const cs = getComputedStyle(img);
+        // misma caja que en la página: su color, su proporción y el mismo aire alrededor del logo (en % del ancho)
+        marca.style.background = getComputedStyle(caja).backgroundColor;
+        marca.style.aspectRatio = r.width + ' / ' + r.height;
+        const copia = img.cloneNode(false);
+        copia.removeAttribute('loading');
+        copia.style.padding = (parseFloat(cs.paddingTop) / r.width * 100) + '% ' + (parseFloat(cs.paddingLeft) / r.width * 100) + '%';
+        marca.replaceChildren(copia);
+        altEl.textContent = img.alt;
+        contadorEl.textContent = cajas.length > 1 ? (actual + 1) + ' / ' + cajas.length : '';
+    }
+    function abrir(i) {
+        opener = document.activeElement;
+        mostrar(i);
+        visor.hidden = false;
+        document.documentElement.classList.add('py-visor-abierto');
+        cerrarEl.focus();
+    }
+    function cerrar() {
+        if (visor.hidden) return;
+        visor.hidden = true;
+        document.documentElement.classList.remove('py-visor-abierto');
+        marca.replaceChildren();
+        if (opener && document.contains(opener)) opener.focus();
+        opener = null;
+    }
+
+    // en móvil las tarjetas se comportan como botones; fuera de móvil, nada
+    function preparar() {
+        cajas.forEach(c => {
+            if (movil.matches) {
+                c.setAttribute('role', 'button');
+                c.tabIndex = 0;
+                c.setAttribute('aria-label', 'Ampliar imagen: ' + c.querySelector('img').alt);
+            } else {
+                c.removeAttribute('role');
+                c.removeAttribute('tabindex');
+                c.removeAttribute('aria-label');
+            }
+        });
+        if (!movil.matches) cerrar();
+    }
+    preparar();
+    movil.addEventListener('change', preparar);
+
+    cajas.forEach((c, i) => {
+        c.addEventListener('click', () => { if (movil.matches) abrir(i); });
+        c.addEventListener('keydown', e => {
+            if (movil.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrir(i); }
+        });
+    });
+    cerrarEl.addEventListener('click', cerrar);
+    antEl.addEventListener('click', () => mostrar(actual - 1));
+    sigEl.addEventListener('click', () => mostrar(actual + 1));
+    visor.addEventListener('click', e => {
+        if (e.target === visor || e.target.classList.contains('py-visor-fig')) cerrar();
+    });
+    document.addEventListener('keydown', e => {
+        if (visor.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); cerrar(); return; }
+        if (cajas.length > 1 && e.key === 'ArrowLeft') { e.preventDefault(); mostrar(actual - 1); return; }
+        if (cajas.length > 1 && e.key === 'ArrowRight') { e.preventDefault(); mostrar(actual + 1); return; }
+        if (e.key === 'Tab') {
+            const focos = Array.from(visor.querySelectorAll('button')).filter(b => !b.hidden);
+            const primero = focos[0], ultimo = focos[focos.length - 1];
+            if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+            else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+            else if (!visor.contains(document.activeElement)) { e.preventDefault(); primero.focus(); }
+        }
+    });
+})();
+
 // ── PÍLDORAS DE SERVICIOS (solo ≤768 px) ──────────────────
 //    Fuente única: la tabla de la comanda (columna Concepto de las filas con contenido).
 //    Se genera una <ul> de píldoras bajo la cinta, antes del texto inicial; por breakpoint solo
